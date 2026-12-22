@@ -19,7 +19,7 @@ EMBER's own code is GPL-3.0 (see [LICENSE](LICENSE)). These parts come from othe
 | sherpa-onnx 1.13.8 Android runtime (k2-fsa), includes ONNX Runtime | Apache-2.0; ONNX Runtime MIT |
 | Kroko ASR English streaming model (Banafo) | CC-BY-SA-4.0 |
 | Vosk small-ru streaming zipformer, int8 (Alpha Cephei, sherpa-onnx export) | Apache-2.0 |
-| Piper voices en_US *amy* (low) and ru_RU *irina* (medium), sherpa-onnx exports | as stated in each archive's `MODEL_CARD` |
+| Piper voices en_US *amy* (low) and ru_RU *irina* (medium), sherpa-onnx exports | unclear: the model cards give the training data's licence as "see URL" (amy) and "Unknown" (irina). They go only into builds you make yourself. The released APK leaves them out, and the R1 downloads them from [csukuangfj's Hugging Face exports](https://huggingface.co/csukuangfj) |
 | AnySoftKeyboard 1.12.7138, F-Droid build (system image only) | Apache-2.0 |
 
 ## Fetched by the server's Docker build (pinned by SHA-256)

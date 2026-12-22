@@ -65,12 +65,17 @@ class TtsEngine(private val context: Context, private val spanish: () -> Boolean
         }
     }
 
+    /** es from [SpeechPack]; en and ru from the APK's assets, or from [VoicePack] in builds without them. */
     private fun voice(lang: String): OfflineTts = voices.getOrPut(lang) {
         val es = lang == "es"
-        OfflineTts(if (es) null else context.assets, OfflineTtsConfig(
+        val assets = !es && VoicePack.bundled
+        check(es || assets || VoicePack.has(lang)) { "no $lang voice yet" }
+        OfflineTts(if (assets) context.assets else null, OfflineTtsConfig(
             model = OfflineTtsModelConfig(
-                vits = OfflineTtsVitsModelConfig(model = if (es) SpeechPack.path("voice.onnx") else "tts/$lang/model.onnx",
-                    tokens = if (es) SpeechPack.path("voice-tokens.txt") else "tts/$lang/tokens.txt", dataDir = dataDir()),
+                vits = OfflineTtsVitsModelConfig(
+                    model = when { es -> SpeechPack.path("voice.onnx"); assets -> "tts/$lang/model.onnx"; else -> VoicePack.path(lang, "model.onnx") },
+                    tokens = when { es -> SpeechPack.path("voice-tokens.txt"); assets -> "tts/$lang/tokens.txt"; else -> VoicePack.path(lang, "tokens.txt") },
+                    dataDir = dataDir()),
                 numThreads = 4, provider = "cpu",
             ),
         ))

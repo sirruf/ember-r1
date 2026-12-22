@@ -66,12 +66,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val justUpdated: StateFlow<String?> = _justUpdated.asStateFlow()
     /** Dictation on the keyboard speaks the layout's language (⇄ RU / EN), not the voice setting. */
     @Volatile private var dictLang: SpeechLang? = null
-    init { io.github.sirruf.ember.speech.SpeechPack.init(app) }
+    init { io.github.sirruf.ember.speech.SpeechPack.init(app); io.github.sirruf.ember.speech.VoicePack.init(app) }
     private val speech: SherpaSpeechEngine = SherpaSpeechEngine(app, { dictLang ?: _voiceLang.value }).also { it.preload(viewModelScope) }
 
     /** Answers read aloud on the R1; any touch, key, hold or a stop word cuts it off. */
     val tts = io.github.sirruf.ember.speech.TtsEngine(app) { _voiceLang.value == SpeechLang.Es }.also { t ->
         t.preload()
+        // Builds without the voices inside fetch them once (Wi-Fi), then load the one in use.
+        io.github.sirruf.ember.speech.VoicePack.ensure(app, viewModelScope) { t.preload() }
         t.onStarted = { text ->
             android.os.Handler(android.os.Looper.getMainLooper()).post { io.github.sirruf.ember.radio.RadioPlayer.duck(true) }
             speech.watchStopWords(text) { android.os.Handler(android.os.Looper.getMainLooper()).post { t.stop() } }

@@ -44,7 +44,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
     <!-- Confirming a pairing, connect/disconnect/forget, on/off. EMBER 0.1.7+ allowlists it: never ship this launcher
-         to an older image (boot loop) — `r1-server release publish --min-os` and the server's min_os hold it back. -->
+         to an older image (boot loop) — `r1-server release publish` (with its minimum-OS option) and the server's min_os hold it back. -->
     <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" tools:ignore="ProtectedPermissions" />
     <!-- Settings → Связь: modem, mobile data, roaming (EMBER 0.1.9+ allows it); APNs for a SIM the image does not know -->
     <uses-permission android:name="android.permission.MODIFY_PHONE_STATE" tools:ignore="ProtectedPermissions" />

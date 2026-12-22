@@ -139,6 +139,7 @@ fun SettingsPageScreen(
 @Composable
 private fun menuFor(page: SettingsPage, d: SettingsDeps): List<MenuItem> {
     val pack by io.github.sirruf.ember.speech.SpeechPack.state.collectAsState()
+    val voices by io.github.sirruf.ember.speech.VoicePack.state.collectAsState()
     val context = LocalContext.current
     val armed = LocalPage.current?.confirm
     var adbOn by remember { mutableStateOf(SystemSetup.adbEnabled(context)) }
@@ -200,6 +201,7 @@ private fun menuFor(page: SettingsPage, d: SettingsDeps): List<MenuItem> {
             MenuItem.Action(t("screens.interface_language"), I18n.lang.title, onPress = d.onNextUiLang),
             MenuItem.Action(t("screens.recognition_language"), d.voiceLang.title, onPress = d.onNextLang),
             if (d.voiceLang != SpeechLang.Es || pack == io.github.sirruf.ember.speech.PackState.Ready) null else MenuItem.Info(t("speechpack.title"), packLine(pack)),
+            if (voices == io.github.sirruf.ember.speech.PackState.Ready) null else MenuItem.Info(t("voicepack.title"), voiceLine(voices)),
             MenuItem.Action(t("common.spoken_answers"), if (speakOn) on else t("common.text")) { speakOn = io.github.sirruf.ember.app.toggleSpeakAnswers(context) },
             MenuItem.Info(t("screens.recognition"), t("screens.on_device")),
             if (d.voiceLang == SpeechLang.Es) MenuItem.Info(t("screens.refinement"), t("speechpack.not_needed"))
@@ -275,6 +277,13 @@ internal fun packLine(s: io.github.sirruf.ember.speech.PackState): String = when
     io.github.sirruf.ember.speech.PackState.WaitingWifi -> t("speechpack.wifi")
     io.github.sirruf.ember.speech.PackState.Missing -> t("speechpack.missing")
     io.github.sirruf.ember.speech.PackState.Ready -> t("speechpack.ready")
+}
+
+internal fun voiceLine(s: io.github.sirruf.ember.speech.PackState): String = when (s) {
+    is io.github.sirruf.ember.speech.PackState.Loading -> t("voicepack.loading", "n" to s.percent)
+    io.github.sirruf.ember.speech.PackState.WaitingWifi -> t("voicepack.wifi")
+    io.github.sirruf.ember.speech.PackState.Missing -> t("voicepack.missing")
+    io.github.sirruf.ember.speech.PackState.Ready -> t("voicepack.ready")
 }
 
 private fun updateLine(u: UpdateState): String = when (u) {

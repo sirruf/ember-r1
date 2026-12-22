@@ -12,6 +12,7 @@
 
 ```sh
 python3 tools/fetch_assets.py          # sherpa-onnx AAR + ASR/TTS models, every file checked by SHA-256
+                                       # --no-voices: without the Piper voices (the R1 downloads them)
 cd launcher
 ./gradlew :app:testDebugUnitTest       # ~280 JVM tests, a few seconds
 ./gradlew :app:assembleDebug           # → app/build/outputs/apk/debug/app-debug.apk
@@ -25,6 +26,7 @@ release key the pack is signed with the debug key, which is fine for development
 | Property | Meaning | Default |
 |---|---|---|
 | `-Pr1Server=https://r1.example.org` | The server a bare pairing code goes to. Leave it empty and pair with the QR from your server, or type `CODE@your.host`. | empty |
+| `-PbundleVoices=false` | Leave the English and Russian Piper voices (`app/src/voices`) out of the APK. The R1 then downloads them once over Wi-Fi from Hugging Face and checks each by SHA-256. Releases are built this way, because the voices' licences are unclear. | `true` |
 | `-PemberCode=12 -PemberName=0.12.0` | `versionCode` and `versionName` of a release. The server offers a release only to devices with a lower code. | `1`, `0.1.0` |
 
 You can also put them in `launcher/gradle.properties`.
@@ -92,3 +94,14 @@ language misses a key. `launcher/tools/i18n.py` is the one-off tool that moved i
 ## Sounds
 
 The interface sounds are generated, not recorded: `launcher/tools/sfx.py` writes them into `res/raw`.
+
+## Official releases
+
+The APKs in [Releases](https://github.com/sirruf/ember-r1/releases) are built from this repository with
+`-PbundleVoices=false`. They are signed with the EMBER release key, certificate SHA-256
+`8700416d8fa2265f34be3255feda4b671687e8707e53e59f7391487ae5b968c2`. Check with:
+
+```sh
+apksigner verify --print-certs ember-launcher.apk | grep SHA-256
+shasum -a 256 -c ember-launcher.apk.sha256
+```

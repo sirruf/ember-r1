@@ -91,7 +91,24 @@ More screens: [docs/screenshots](docs/screenshots/README.md).
 | Run your own server | [docs/server.md](docs/server.md) |
 | Know what is protected and how | [docs/security-model.md](docs/security-model.md) |
 
-The short path, if you already have an unlocked R1 with EMBER on it and a server running:
+**Installing.** Read the warning at the top first. Then one script takes you from your R1's dump to EMBER on the
+device. It checks the tools, makes your keys, takes the launcher from
+[Releases](https://github.com/sirruf/ember-r1/releases) (or your own build), builds the image and flashes it. It asks
+before every write:
+
+```sh
+export DUMP=/path/to/your-r1-dump/partitions   # your own R1's full dump: docs/building-the-image.md, step 1
+image/install.sh doctor                         # check everything first, nothing is written
+image/install.sh                                # build, then flash (asks before each write)
+```
+
+There is no ready-made system image to download. It would contain Rabbit's own software, which only Rabbit may
+distribute, so you build yours from your own device's dump.
+
+The launcher APK in Releases leaves out the English and Russian voices, because their licences are unclear. The
+R1 downloads them once over Wi-Fi from their Hugging Face exports and checks each file by SHA-256.
+
+The short path for development, if you already have an unlocked R1 with EMBER on it and a server running:
 
 ```sh
 python3 tools/fetch_assets.py                 # speech models and the sherpa-onnx runtime, checked by SHA-256

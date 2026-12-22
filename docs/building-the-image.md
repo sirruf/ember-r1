@@ -4,6 +4,26 @@
 > software nobody supports. The restore path below has worked, but it depends on the dump you make in step 1.
 > Keep that dump somewhere safe: it holds your device's IMEI, calibration and keys, so never share or publish it.
 
+## The quick way
+
+`image/install.sh` runs the steps below in order: it checks the tools and your dump, makes your keys, takes the
+launcher, builds the image and flashes it. It stops and asks before every write to the device:
+
+```sh
+export DUMP=/path/to/your-r1-dump/partitions
+image/install.sh doctor    # read-only check
+image/install.sh build     # up to work/out, no device needed
+image/install.sh flash     # needs the unlocked R1; asks before each write
+```
+
+The launcher comes from `APK=` if you set it, then from your own release build, then from the latest
+[release](https://github.com/sirruf/ember-r1/releases), checked against its `.sha256`. The image gives the
+launcher's signing certificate platform rights, because system updates need them. So with the released APK,
+your R1 trusts the EMBER release key for launcher updates. Build and sign your own launcher if you would rather
+trust only yourself.
+
+The rest of this page is what the script does, step by step.
+
 ## What changes and what doesn't
 
 EMBER keeps Rabbit's kernel, vendor, boot, modem and firmware partitions, and modifies only `system_a` and

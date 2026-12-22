@@ -45,6 +45,12 @@ android {
         }
     }
 
+    // The English and Russian Piper voices (src/voices) go into the APK unless -PbundleVoices=false: public releases
+    // leave them out (their training data has no clear licence to pass on) and the R1 fetches them (speech/VoicePack).
+    if ((project.findProperty("bundleVoices") as String?)?.toBoolean() != false) {
+        sourceSets.getByName("main").assets.srcDir("src/voices/assets")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
