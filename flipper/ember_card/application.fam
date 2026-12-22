@@ -1,0 +1,11 @@
+App(
+    appid="ember_card",
+    name="EMBER Card",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="ember_card_app",
+    requires=["gui"],
+    stack_size=4 * 1024,
+    fap_category="NFC",
+    fap_version="0.2",
+    fap_description="Reads the type and number of your own NFC and 125 kHz cards for the EMBER R1. Read only.",
+)

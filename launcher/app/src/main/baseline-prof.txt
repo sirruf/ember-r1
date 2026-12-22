@@ -1,0 +1,4 @@
+# The launcher is always in use: compile all of its own code (the libraries bring their own profiles).
+# Without it an update leaves the app interpreted, and the first drags and transitions drop frames.
+HSPLio/github/sirruf/ember/**->**(**)**
+Lio/github/sirruf/ember/**;

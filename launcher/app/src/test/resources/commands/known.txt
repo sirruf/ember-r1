@@ -1,0 +1,99 @@
+ru|разбуди меня в семь утра|alarm|07:00
+ru|поставь будильник на 6:30|alarm|06:30
+ru|будильник на восемь пятнадцать|alarm|08:15
+ru|подними меня завтра в 5 утра|alarm|05:00
+ru|мне надо встать в шесть сорок|alarm|06:40
+ru|поставь таймер на 10 минут|timer|600
+ru|засеки пять минут|timer|300
+ru|таймер на полчаса|timer|1800
+ru|напомни через 20 минут выключить плиту|reminder|+20;плиту
+ru|обратный отсчёт три минуты|timer|180
+ru|запиши: купить молоко|note|молоко
+ru|сделай заметку позвонить маме|note|маме
+ru|запомни код от подъезда 45|server|
+ru|добавь в заметки идею про лампу|note|ламп
+ru|надо не забыть забрать посылку, запиши|note|посылк
+ru|включи радио|radio|
+ru|поставь какую-нибудь радиостанцию|radio|
+ru|хочу послушать радио|radio|
+ru|выключи музыку|stop|
+ru|останови радио|stop|
+ru|хватит играть|stop|
+ru|сделай погромче|volume|up
+ru|тише|volume|down
+ru|убавь звук|volume|down
+ru|прибавь громкость|volume|up
+ru|который час|time|
+ru|сколько времени|time|
+ru|какое сегодня число|time|
+ru|кто написал Войну и мир|server|
+ru|какая завтра погода в Мадриде|server|
+ru|почему небо голубое|server|
+ru|переведи на английский доброе утро|server|
+ru|найди кафе рядом|server|
+en|wake me up at seven am|alarm|07:00
+en|set an alarm for 6:30|alarm|06:30
+en|alarm at quarter past eight in the morning|alarm|08:15
+en|get me up tomorrow at 5 am|alarm|05:00
+en|I need to be up by six forty|alarm|06:40
+en|set a timer for 10 minutes|timer|600
+en|count down five minutes|timer|300
+en|timer for half an hour|timer|1800
+en|remind me in 20 minutes to turn off the stove|reminder|+20;stove
+en|three minute timer|timer|180
+en|note: buy milk|note|milk
+en|make a note to call mom|note|mom
+en|remember the door code 45|server|
+en|add my lamp idea to notes|note|lamp
+en|write down pick up the parcel|note|parcel
+en|turn on the radio|radio|
+en|play some radio station|radio|
+en|I want to listen to the radio|radio|
+en|turn off the music|stop|
+en|stop the radio|stop|
+en|stop playing|stop|
+en|make it louder|volume|up
+en|quieter|volume|down
+en|turn the sound down|volume|down
+en|volume up|volume|up
+en|what time is it|time|
+en|what is the time now|time|
+en|what's today's date|time|
+en|who wrote War and Peace|server|
+en|what will the weather be in Madrid tomorrow|server|
+en|why is the sky blue|server|
+en|translate good morning into Russian|server|
+en|find a cafe nearby|server|
+es|despiértame a las siete de la mañana|alarm|07:00
+es|pon una alarma a las 6:30|alarm|06:30
+es|alarma a las ocho y cuarto|alarm|08:15
+es|levántame mañana a las 5|alarm|05:00
+es|tengo que levantarme a las seis cuarenta|alarm|06:40
+es|pon un temporizador de 10 minutos|timer|600
+es|cuenta atrás de cinco minutos|timer|300
+es|temporizador de media hora|timer|1800
+es|avísame en 20 minutos para apagar la estufa|reminder|+20;estufa
+es|temporizador de tres minutos|timer|180
+es|apunta: comprar leche|note|leche
+es|haz una nota llamar a mamá|note|mam
+es|recuerda el código de la puerta 45|server|
+es|añade a notas la idea de la lámpara|note|mpara
+es|anota recoger el paquete|note|paquete
+es|enciende la radio|radio|
+es|pon alguna emisora de radio|radio|
+es|quiero escuchar la radio|radio|
+es|apaga la música|stop|
+es|para la radio|stop|
+es|deja de sonar|stop|
+es|sube el volumen|volume|up
+es|más bajo|volume|down
+es|baja el sonido|volume|down
+es|más alto|volume|up
+es|qué hora es|time|
+es|dime la hora|time|
+es|qué fecha es hoy|time|
+es|quién escribió Guerra y paz|server|
+es|qué tiempo hará mañana en Madrid|server|
+es|por qué el cielo es azul|server|
+es|traduce buenos días al inglés|server|
+es|busca un café cerca|server|

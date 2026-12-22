@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EMBER launcher is a priv-app; ro.control_privapp_permissions=enforce needs every privileged permission it asks for here. -->
+<permissions>
+    <privapp-permissions package="io.github.sirruf.ember">
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.SHUTDOWN" />
+        <!-- keeps USB debugging, Wi-Fi and location on (Settings.Global/Secure) without device owner -->
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <!-- silent launcher self-update (OTA from r1.example.org) -->
+        <permission name="android.permission.INSTALL_PACKAGES" />
+        <!-- system update (EMBER 0.1.5+): gid cache for /data/ota_package, where the A/B payload is put for update_engine -->
+        <permission name="android.permission.ACCESS_CACHE_FILESYSTEM" />
+        <!-- headphones (EMBER 0.1.7+): confirm a pairing (no Settings app here), connect/disconnect/forget, on/off -->
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
+        <!-- cellular (EMBER 0.1.9+): modem on/off (a modem without a working SIM drains the battery), data, roaming -->
+        <permission name="android.permission.MODIFY_PHONE_STATE" />
+        <!-- an APN for a SIM the image does not know (e.g. Boost on Dish, 313-340) -->
+        <permission name="android.permission.WRITE_APN_SETTINGS" />
+        <!-- EMBER 0.1.10+: IMEI, ICCID and the phone number in Settings → Cellular (the launcher is not the device owner) -->
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <!-- EMBER 0.1.10+: mobile data used since a reset (Settings → Cellular), from the system's own counters -->
+        <permission name="android.permission.READ_NETWORK_USAGE_HISTORY" />
+    </privapp-permissions>
+</permissions>

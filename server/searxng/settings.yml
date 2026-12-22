@@ -1,0 +1,13 @@
+# SearXNG for the R1 assistant: internal only (no port on the host), JSON API for r1-server.
+# The secret comes from SEARXNG_SECRET in .env.
+use_default_settings: true
+general:
+  instance_name: "ember-r1"
+server:
+  limiter: false        # only r1-server talks to it, inside the Docker network
+  image_proxy: false
+  public_instance: false
+search:
+  safe_search: 0
+  formats: [html, json]
+  default_lang: "auto"

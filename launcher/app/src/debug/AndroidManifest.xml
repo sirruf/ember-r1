@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only: testOnly lets `dpm remove-active-admin` take device owner back on the emulator;
+     AsrBench measures recognition speed on a WAV. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:testOnly="true">
+        <receiver android:name=".debug.AsrBench" android:exported="true" />
+    </application>
+</manifest>

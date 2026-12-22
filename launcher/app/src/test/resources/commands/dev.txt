@@ -1,0 +1,126 @@
+en|set an alarm for 6:30 am|alarm|06:30
+en|alarm for quarter to eight in the morning|alarm|07:45
+en|set an alarm for ten pm|alarm|22:00
+en|alarm tomorrow at eight o'clock in the morning|alarm|08:00
+en|alarm for quarter past six in the evening|alarm|18:15
+en|alarm for half past seven|alarm|07:30
+en|write this down meeting room is 204|note|meeting
+en|take a note buy milk and eggs|note|milk
+en|note to self renew passport|note|passport
+en|make a note the wifi password is on the fridge|note|fridge
+en|play some radio|radio|
+en|turn on the radio|radio|
+en|remind me at 3 pm about the dentist|reminder|15:00;dentist
+en|remind me in two hours to take my pills|reminder|+120;pills
+en|remind me at half past six in the evening to feed the cat|reminder|18:30;cat
+en|what's the capital of australia|server|
+en|don't set an alarm|server|
+en|play bbc radio four|server|
+en|what's the weather tomorrow|server|
+en|why is the sky blue|server|
+en|set a timer for five minutes and play music|server|
+en|recommend a movie for tonight|server|
+en|how do timers work on an oven|server|
+en|change my alarm from seven to eight|server|
+en|how far is the moon|server|
+en|who invented the alarm clock|server|
+en|remind me on friday to pay rent|server|
+en|what was in my note from yesterday|server|
+en|turn on the radio and make it louder|server|
+en|is the radio on|server|
+en|stop|stop|
+en|that's enough stop playing|stop|
+en|what's today's date|time|
+en|what day is it today|time|
+en|set a timer for an hour and a half|timer|5400
+en|set a timer for five minutes|timer|300
+en|set a timer for an hour|timer|3600
+en|timer ten minutes|timer|600
+en|start a 30 second timer|timer|30
+en|set the volume to 30|volume|30
+en|louder|volume|up
+en|turn it up a bit|volume|up
+es|despiértame a las 5:30|alarm|05:30
+es|alarma para las diez de la noche|alarm|22:00
+es|pon la alarma a las once de la noche|alarm|23:00
+es|pon una alarma por favor a las siete y media de la tarde|alarm|19:30
+es|despiértame mañana a las siete de la mañana|alarm|07:00
+es|programa una alarma a las veintiuna cuarenta y cinco|alarm|21:45
+es|anota comprar leche y huevos|note|leche
+es|escribe una nota el código del garaje es cuatro cuatro dos|note|garaje
+es|haz una nota la contraseña del wifi está en el refri|note|refri
+es|anótame una idea para el regalo de mi papá|note|regalo
+es|quiero escuchar el radio|radio|
+es|pon el radio|radio|
+es|recuérdame a las 3 de la tarde lo del dentista|reminder|15:00;dentista
+es|recuérdame en 30 minutos apagar la estufa|reminder|+30;estufa
+es|recuérdame en dos horas tomar la pastilla|reminder|+120;pastilla
+es|cómo se hace el arroz|server|
+es|cuál es la montaña más alta|server|
+es|cuéntame una historia de alguien que se quedó dormido|server|
+es|por qué se baja solo el volumen|server|
+es|prende el radio y súbele|server|
+es|qué hora es en tokio|server|
+es|no pongas ninguna alarma|server|
+es|cancela la alarma de las siete|server|
+es|quién inventó el despertador|server|
+es|traduce pon una alarma a las siete al inglés|server|
+es|por qué el cielo es azul|server|
+es|cuánto es doce por siete|server|
+es|quién escribió don quijote|server|
+es|pon algo de rock|server|
+es|cómo funciona el temporizador del horno|server|
+es|detén la música|stop|
+es|ya párale|stop|
+es|qué hora es|time|
+es|a cuánto estamos hoy|time|
+es|pon un timer de treinta segundos|timer|30
+es|temporizador de media hora|timer|1800
+es|temporizador de una hora y veinte minutos|timer|4800
+es|temporizador de 10 minutos|timer|600
+es|temporizador de una hora|timer|3600
+es|bájale|volume|down
+es|pon el volumen en 80|volume|80
+es|súbele tantito|volume|up
+ru|разбуди в пять сорок пять утра|alarm|05:45
+ru|поставь пожалуйста будильник на восемь тридцать|alarm|08:30
+ru|будильник на десять вечера|alarm|22:00
+ru|поставь будильник на половину восьмого утра|alarm|07:30
+ru|будильник на 6:45|alarm|06:45
+ru|будильник на четверть седьмого вечера|alarm|18:15
+ru|заметка завтра принести документы|note|документы
+ru|запиши пожалуйста заметку закончился сыр в холодильнике|note|сыр
+ru|сделай заметку пароль от гаража|note|гаража
+ru|добавь в заметки купить батарейки|note|батарейки
+ru|давай радио|radio|
+ru|хочу послушать радио|radio|
+ru|напомни в 18:00 полить цветы|reminder|18:00;цветы
+ru|напомни через десять минут про чайник|reminder|+10;чайник
+ru|напомни через 20 минут выключить духовку|reminder|+20;духовку
+ru|посоветуй фильм на вечер|server|
+ru|сколько будет двенадцать умножить на семь|server|
+ru|запомни что у меня аллергия на орехи|server|
+ru|разбуди меня в понедельник в шесть|server|
+ru|почему громкость сама падает|server|
+ru|отмени будильник на семь утра|server|
+ru|какая столица австралии|server|
+ru|а во сколько у меня звонит будильник|server|
+ru|расскажи анекдот|server|
+ru|когда изобрели будильник|server|
+ru|как по-английски будет поставь будильник на семь|server|
+ru|какая завтра погода|server|
+ru|как далеко до луны|server|
+ru|поставь что-нибудь из джаза|server|
+ru|расскажи историю как я проспал и опоздал на самолёт|server|
+ru|хватит|stop|
+ru|выключи радио|stop|
+ru|какое сегодня число|time|
+ru|сколько времени|time|
+ru|засеки полчаса|timer|1800
+ru|поставь таймер на полтора часа|timer|5400
+ru|таймер на тридцать секунд|timer|30
+ru|таймер на час|timer|3600
+ru|таймер на 10 минут|timer|600
+ru|поставь громкость на 40|volume|40
+ru|громкость пятьдесят процентов|volume|50
+ru|сделай погромче пожалуйста|volume|up

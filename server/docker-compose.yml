@@ -1,0 +1,52 @@
+# r1-server with its own web search. Two ways in, pick one:
+#   - a reverse proxy with HTTPS on this host (Caddy, nginx, Traefik…) in front of 127.0.0.1:8080, or
+#   - Cloudflare Tunnel: `docker compose --profile tunnel up -d` with TUNNEL_TOKEN in .env; then no port needs to be
+#     reachable from outside at all (remove the `ports:` line).
+# Devices must reach R1_PUBLIC_URL over HTTPS; the server itself speaks plain HTTP inside.
+services:
+  r1:
+    build: .
+    image: r1-server:latest
+    restart: unless-stopped
+    env_file: .env            # R1_PUBLIC_URL, AI and search settings, limits
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - r1data:/data
+    networks: [r1net]
+    # Ollama on this host (OLLAMA_URL=http://host.docker.internal:11434), if you use it
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Web search for the assistant: reachable only from r1-server (r1net), never from outside.
+  # Pin a digest you have checked (searxng/searxng@sha256:…) for reproducible deployments.
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      - SEARXNG_SECRET=${SEARXNG_SECRET}
+      - SEARXNG_BASE_URL=http://searxng:8080/
+    volumes:
+      - ./searxng:/etc/searxng
+    networks: [r1net]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on: [r1]
+    networks: [r1net]
+
+volumes:
+  r1data:
+
+networks:
+  r1net:

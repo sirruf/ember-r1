@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Many radio stations stream over plain http: allowed for them. The server itself is reached only over https
+     (pairing accepts https addresses only: R1Protocol.parsePairInput). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

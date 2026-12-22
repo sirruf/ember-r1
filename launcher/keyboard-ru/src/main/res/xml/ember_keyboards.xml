@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read by AnySoftKeyboard by attribute name. defaultEnabled: on without any settings. -->
+<Keyboards>
+    <Keyboard
+        id="7d0a3c52-1b9e-4c3e-9a51-52696e676952"
+        nameResId="@string/ru_name"
+        description="@string/ru_description"
+        iconResId="@drawable/ic_ru"
+        layoutResId="@xml/ru_qwerty"
+        defaultDictionaryLocale="ru"
+        defaultEnabled="true"
+        index="1" />
+</Keyboards>

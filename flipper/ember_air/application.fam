@@ -1,0 +1,11 @@
+App(
+    appid="ember_air",
+    name="EMBER Air",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="ember_air_app",
+    requires=["gui"],
+    stack_size=4 * 1024,
+    fap_category="Sub-GHz",
+    fap_version="0.2",
+    fap_description="Sub-GHz receive for the EMBER R1: decoded signals and RSSI over Bluetooth. Receive only.",
+)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="@string/pack_name" android:icon="@drawable/ic_ru" android:allowBackup="false">
+        <!-- AnySoftKeyboard finds keyboards by this action and reads the list from the meta-data. -->
+        <receiver android:name=".PackBroadcastReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.menny.android.anysoftkeyboard.KEYBOARD" />
+            </intent-filter>
+            <meta-data android:name="com.menny.android.anysoftkeyboard.keyboards" android:resource="@xml/ember_keyboards" />
+        </receiver>
+    </application>
+</manifest>

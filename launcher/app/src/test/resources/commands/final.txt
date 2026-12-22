@@ -1,0 +1,114 @@
+en|can you set an alarm for 21:15 please|alarm|21:15
+en|wake me at five thirty|alarm|05:30
+en|alarm at eleven thirty at night|alarm|23:30
+en|set an alarm for oh six hundred|alarm|06:00
+en|wake me up at seven tomorrow morning|alarm|07:00
+en|new note garage code is in the blue folder|note|folder
+en|jot down idea for a birthday present|note|present
+en|write down call the plumber|note|plumber
+en|add a note pick up dry cleaning|note|cleaning
+en|radio please|radio|
+en|put the radio on|radio|
+en|remind me in ten minutes to check the oven|reminder|+10;oven
+en|remind me in 45 minutes to move the laundry|reminder|+45;laundry
+en|remind me in an hour to call mom|reminder|+60;mom
+en|what's the tallest mountain|server|
+en|how do i cook rice|server|
+en|tell me a joke|server|
+en|what time does my alarm go off|server|
+en|record audio from the microphone|server|
+en|cancel my seven am alarm|server|
+en|what's twelve times seven|server|
+en|who wrote hamlet|server|
+en|put on some jazz|server|
+en|tell me a story about a guy who overslept|server|
+en|remember that i'm allergic to peanuts|server|
+en|what time is it in tokyo|server|
+en|why does my volume keep dropping|server|
+en|translate set an alarm for seven into spanish|server|
+en|set an alarm for monday at six|server|
+en|turn it off|stop|
+en|stop the music|stop|
+en|what time is it|time|
+en|set a timer for 2 hours|timer|7200
+en|timer for one minute thirty seconds|timer|90
+en|please set a timer for forty five minutes|timer|2700
+en|timer for half an hour|timer|1800
+en|turn it down|volume|down
+en|volume 70 percent|volume|70
+es|alarma a las ocho y cuarto de la mañana|alarm|08:15
+es|alarma mañana a las seis en punto de la mañana|alarm|06:00
+es|ponme el despertador a las diez y media de la mañana|alarm|10:30
+es|ponme una alarma a las nueve menos cuarto de la mañana|alarm|08:45
+es|pon una alarma a las seis y media de la mañana|alarm|06:30
+es|toma nota de renovar el pasaporte|note|pasaporte
+es|apunta llamar al plomero|note|plomero
+es|apunta que la junta es en la sala dos|note|junta
+es|nueva nota recoger la tintorería|note|tintorería
+es|enciende la radio por favor|radio|
+es|prende el radio|radio|
+es|recuérdame a las ocho de la noche regar las plantas|reminder|20:00;plantas
+es|recuérdame en diez minutos sacar el pollo|reminder|+10;pollo
+es|recuérdame en una hora llamar a mi mamá|reminder|+60;mamá
+es|recuérdame el viernes pagar la renta|server|
+es|pon un temporizador de cinco minutos y pon música|server|
+es|pon radio fórmula|server|
+es|cuál es la capital de australia|server|
+es|pon una alarma el lunes a las seis|server|
+es|cuéntame un chiste|server|
+es|acuérdate de que soy alérgico a los cacahuates|server|
+es|cómo va a estar el clima mañana|server|
+es|graba un audio con el micrófono|server|
+es|qué tan lejos está la luna|server|
+es|cambia mi alarma de las siete a las ocho|server|
+es|qué apunté ayer en mis notas|server|
+es|recomiéndame una película para hoy|server|
+es|está prendido el radio|server|
+es|a qué hora suena mi alarma|server|
+es|apaga eso|stop|
+es|para|stop|
+es|qué día es hoy|time|
+es|temporizador de un minuto y medio|timer|90
+es|pon un temporizador de cinco minutos|timer|300
+es|pon un temporizador de dos horas|timer|7200
+es|ponme un temporizador de cuarenta y cinco minutos por favor|timer|2700
+es|sube el volumen|volume|up
+es|volumen al 40 por ciento|volume|40
+ru|завтра подними меня в девять утра|alarm|09:00
+ru|заведи будильник на без пятнадцати семь утра|alarm|06:45
+ru|разбуди меня завтра в семь утра|alarm|07:00
+ru|поставь будильник на двадцать два пятнадцать|alarm|22:15
+ru|поставь будильник на 5:30|alarm|05:30
+ru|заметка записаться к стоматологу на пятницу|note|стоматологу
+ru|запиши идею назвать проект маяк|note|маяк
+ru|запиши заметку купить молоко и хлеб|note|молоко
+ru|запиши номер телефона электрика 555 12 34|note|электрика
+ru|включи радио пожалуйста|radio|
+ru|включи радио|radio|
+ru|напомни мне через час позвонить маме|reminder|+60;маме
+ru|напомни в три часа дня про встречу|reminder|15:00;встречу
+ru|напомни через два часа выпить таблетки|reminder|+120;таблетки
+ru|поставь таймер на пять минут и включи музыку|server|
+ru|запиши звук с микрофона|server|
+ru|напомни мне в субботу про дачу|server|
+ru|включи радио и сделай погромче|server|
+ru|кто написал войну и мир|server|
+ru|включи радио маяк|server|
+ru|как работает таймер на духовке|server|
+ru|сколько сейчас времени в токио|server|
+ru|переведи слово собака на испанский|server|
+ru|как приготовить борщ|server|
+ru|что я записывал вчера в заметках|server|
+ru|не ставь будильник|server|
+ru|почему небо голубое|server|
+ru|поставь будильник на пятницу на семь утра|server|
+ru|поменяй будильник с семи на восемь|server|
+ru|останови музыку|stop|
+ru|стоп|stop|
+ru|который час|time|
+ru|запусти таймер на 45 секунд|timer|45
+ru|поставь таймер на пять минут|timer|300
+ru|таймер на две минуты тридцать секунд|timer|150
+ru|поставь таймер на час двадцать минут|timer|4800
+ru|сделай потише|volume|down
+ru|громче|volume|up

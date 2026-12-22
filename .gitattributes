@@ -1,0 +1,4 @@
+launcher/app/src/main/assets/** -text
+*.apk binary
+*.aar binary
+*.tgz binary

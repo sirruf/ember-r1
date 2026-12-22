@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rabbit turned both off: no SMS in or out, no calls, no SMS and phone roles. -->
+    <bool name="config_sms_capable">true</bool>
+    <bool name="config_voice_capable">true</bool>
+    <!-- The launcher takes both roles when they appear (it shows messages and calls itself). -->
+    <string name="config_defaultSms" translatable="false">io.github.sirruf.ember</string>
+    <string name="config_defaultDialer" translatable="false">io.github.sirruf.ember</string>
+</resources>

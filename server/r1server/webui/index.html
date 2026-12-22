@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/ui/app.css?v={{v}}">
+<script type="application/json" id="texts"><!--texts--></script>
+<script src="/ui/app.js?v={{v}}" defer></script>
+</head>
+<body>
+<p id="error" role="alert" hidden></p>
+
+<main id="login" hidden>
+  <div class="qr" id="login-qr" role="img" aria-label="{{qr}}"></div>
+  <div class="col">
+    <h1 id="login-title">{{login.title}}</h1>
+    <p id="first-about" hidden>{{first.about}}</p>
+    <ol id="login-steps">
+      <li>{{login.1}}</li>
+      <li>{{login.2}} <strong id="number"></strong></li>
+      <li>{{login.3}}</li>
+    </ol>
+    <p class="note" id="login-about">{{login.about}}</p>
+    <p class="state" id="login-state" role="status"></p>
+    <div class="row">
+      <button class="main" id="again" hidden>{{login.again}}</button>
+      <button id="without" aria-expanded="false" aria-controls="code-form">{{login.without}}</button>
+    </div>
+    <form id="code-form" hidden>
+      <p class="note">{{login.cmd}}<br><code>docker compose exec r1 r1-server login</code></p>
+      <label for="code">{{login.code}}</label>
+      <div class="row">
+        <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+        <button class="main">{{login.go}}</button>
+      </div>
+      <p class="state" id="code-state" role="alert"></p>
+    </form>
+  </div>
+</main>
+
+<div id="home" hidden>
+  <header>
+    <span class="brand">EMBER</span>
+    <nav aria-label="{{nav}}"><a href="#devices" id="nav-dev">{{dev.title}}</a><a href="#ai" id="nav-ai">{{ai.title}}</a><a href="#contacts" id="nav-con">{{con.title}}</a></nav>
+    <button class="quiet" id="logout">{{logout}}</button>
+  </header>
+  <main id="page-dev">
+    <div class="head"><h1>{{dev.title}}</h1><p>{{dev.about}}</p></div>
+    <dl id="status">
+      <div><dt>{{st.server}}</dt><dd>{{st.works}}</dd></div>
+      <div><dt>{{st.search}}</dt><dd id="st-search">{{st.wait}}</dd></div>
+      <div><dt>{{st.ai}}</dt><dd id="st-ai">{{st.wait}}</dd></div>
+      <div><dt>{{st.backup}}</dt><dd id="st-backup">{{st.wait}}</dd></div>
+      <div><dt>{{st.launcher}}</dt><dd id="st-launcher">{{st.wait}}</dd></div>
+      <div><dt>EMBER OS</dt><dd id="st-os">{{st.wait}}</dd></div>
+    </dl>
+    <section>
+      <h2>{{dev.paired}}</h2>
+      <p class="note">{{dev.cutabout}}</p>
+      <table>
+        <thead><tr><th scope="col">{{dev.name}}</th><th scope="col">{{dev.seen}}</th><th scope="col">{{dev.created}}</th><th scope="col"><span class="sr">{{dev.actions}}</span></th></tr></thead>
+        <tbody id="devices"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2 id="new-title">{{new.title}}</h2>
+      <p class="state" id="new-state" role="status"></p>
+      <form id="new-form">
+        <label for="new-name">{{dev.name}}</label>
+        <div class="row">
+          <input id="new-name" type="text" value="R1" maxlength="60" autocomplete="off">
+          <button class="main">{{new.show}}</button>
+        </div>
+      </form>
+      <div id="new-code" class="pairing" hidden>
+        <div class="qr small" id="new-qr" role="img" aria-label="{{qr}}"></div>
+        <div class="col">
+          <p>{{new.about}}</p>
+          <p class="note">{{new.type}}<br><code id="new-typed"></code></p>
+          <button id="new-hide">{{new.hide}}</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="page-ai" hidden>
+    <div class="head"><h1>{{ai.title}}</h1><p>{{ai.about}}</p></div>
+    <section id="ai-first" hidden>
+      <h2>{{first.ai}}</h2>
+      <p>{{first.aiabout}}</p>
+      <ol class="ways">
+        <li><h3>{{first.key}}</h3><p class="note">{{first.keyabout}}</p>
+          <div class="row"><button data-key="claude">Claude</button><button data-key="openai">OpenAI</button></div>
+          <div id="first-key"></div></li>
+        <li><h3>Ollama Cloud</h3><p class="note">{{first.cloud}}</p>
+          <p><code class="whole">ollama signin</code><br><code class="whole">ollama pull gemma4:31b-cloud</code></p>
+          <div class="row middle"><button data-look="cloud">{{ai.check}}</button><p class="state" role="status"></p></div></li>
+        <li><h3>{{first.local}}</h3><p class="note">{{first.localabout}}</p>
+          <p><code class="whole">ollama pull gemma4:e4b</code></p>
+          <div class="row middle"><button data-look="local">{{ai.check}}</button><p class="state" role="status"></p></div></li>
+      </ol>
+    </section>
+    <section id="ai-who">
+      <h2>{{ai.who}}</h2>
+      <p class="note">{{ai.where}}</p>
+      <form id="ai-form">
+        <label class="switch"><input type="checkbox" role="switch" id="ai-split"><span class="track"></span>{{ai.split}}</label>
+        <div class="slot" data-slot="all">
+          <div><h3>{{ai.all}}</h3><p class="note">{{ai.allabout}}</p></div>
+          <label>{{ai.provider}}<select class="p"></select></label>
+          <label>{{ai.model}}<select class="m"></select></label>
+        </div>
+        <div class="slot" data-slot="simple">
+          <div><h3>{{ai.simple}}</h3><p class="note">{{ai.simpleabout}}</p></div>
+          <label>{{ai.provider}}<select class="p"></select></label>
+          <label>{{ai.model}}<select class="m"></select></label>
+        </div>
+        <div class="slot" data-slot="hard">
+          <div><h3>{{ai.hard}}</h3><p class="note">{{ai.hardabout}}</p></div>
+          <label>{{ai.provider}}<select class="p"></select></label>
+          <label>{{ai.model}}<select class="m"></select></label>
+        </div>
+        <div class="row middle"><button class="main" id="ai-save">{{ai.save}}</button><p class="state" id="ai-said" role="status"></p></div>
+      </form>
+    </section>
+    <section id="ai-accounts">
+      <h2>{{ai.accounts}}</h2>
+      <p class="note">{{ai.ollama}} <code class="whole">ollama pull …</code> {{ai.ollamacloud}} <code class="whole">ollama signin</code></p>
+      <table>
+        <thead><tr><th scope="col">{{ai.provider}}</th><th scope="col">{{ai.state}}</th><th scope="col">{{ai.pay}}</th><th scope="col"><span class="sr">{{dev.actions}}</span></th></tr></thead>
+        <tbody id="accounts"></tbody>
+      </table>
+      <p class="state" id="account-said" role="status"></p>
+      <form id="key-form" class="box" hidden>
+        <h3 id="key-title"></h3>
+        <p class="note" id="key-claude">{{ai.claudeonly}}</p>
+        <label for="key">{{ai.keylabel}}</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" maxlength="400" required aria-describedby="key-about">
+        <p class="note" id="key-about">{{ai.keyabout}}</p>
+        <p class="state" id="key-said" role="alert"></p>
+        <div class="row"><button class="main">{{ai.connect}}</button><button type="button" id="key-cancel">{{dev.cancel}}</button></div>
+      </form>
+    </section>
+  </main>
+  <main id="page-con" hidden>
+    <div class="head"><h1>{{con.title}}</h1><p>{{con.about}}</p></div>
+    <section>
+      <h2>{{con.send}}</h2>
+      <p class="note">{{con.how}}</p>
+      <form id="con-form">
+        <label for="con-file">{{con.file}}</label>
+        <div class="row">
+          <input id="con-file" type="file" accept=".vcf,text/vcard,text/x-vcard">
+          <button class="main">{{con.go}}</button>
+        </div>
+      </form>
+      <p class="state" id="con-state" role="status"></p>
+      <div id="con-drop" hidden>
+        <p id="con-what"></p>
+        <p class="note" id="con-who"></p>
+        <button id="con-delete">{{con.delete}}</button>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
