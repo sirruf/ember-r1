@@ -82,6 +82,9 @@ class KeySession(
     var base by mutableStateOf(if (!words || I18n.lang != UiLang.Ru) "en" else "ru"); private set
     var layout by mutableStateOf(if (kind == KeyField.Pin) "sym" else base); private set
     var shift by mutableStateOf(false)
+    /** Caps lock: two taps on ⇧ in quick succession; one more tap turns it off. Every letter is a capital meanwhile. */
+    var caps by mutableStateOf(false); private set
+    private var shiftAt = Long.MIN_VALUE / 2
     /** Hold on a password shows it whole. */
     var show by mutableStateOf(false)
     var dictating by mutableStateOf(false); private set
@@ -124,9 +127,16 @@ class KeySession(
     }
 
     /** A key of the screen keyboard. */
-    fun key(id: String) {
+    fun key(id: String, now: Long = System.nanoTime() / 1_000_000) {
         when (id) {
-            "shift" -> shift = !shift
+            "shift" -> {
+                when {
+                    caps -> { caps = false; shift = false }
+                    shift && now - shiftAt <= CAPS_TAP_MS -> caps = true
+                    else -> shift = !shift
+                }
+                shiftAt = now
+            }
             "bksp" -> backspace()
             "sym" -> { layout = if (layout == "sym") base else "sym"; autoShift() }
             "lang" -> { base = if (base == "ru") "en" else "ru"; layout = base; autoShift() }
@@ -177,10 +187,14 @@ class KeySession(
 
     /** A capital at the start of the field and after . ! ? — not in passwords and codes. */
     private fun autoShift() {
+        if (caps) { shift = true; return }
         val b = text.substring(0, cursor)
         shift = words && layout != "sym" && (b.isBlank() || Regex("[.!?]\\s+$").containsMatchIn(b))
     }
 }
+
+/** Two taps on ⇧ this close together turn caps lock on. */
+const val CAPS_TAP_MS = 450L
 
 /** The open keyboard, if any (one at a time). */
 object Keys {
@@ -370,6 +384,7 @@ private fun Key(k: KeySession, b: KeyBox) {
         b.id == "enter" -> Triple(Os.Signal, Os.Void, Os.Signal)
         down -> Triple(Os.Signal, Os.Void, Os.Signal)
         letter -> Triple(Color(0xFF140E0B), Os.Bone, Os.Ember)
+        b.id == "shift" && k.caps -> Triple(Os.Signal, Os.Void, Os.Signal)
         shiftOn -> Triple(Color(0xFF0C0907), Os.Signal, Os.Signal)
         b.id == "space" -> Triple(Color(0xFF0C0907), Os.Ash2, Os.Ember)
         else -> Triple(Color(0xFF0C0907), Os.Ash, Os.Ember)

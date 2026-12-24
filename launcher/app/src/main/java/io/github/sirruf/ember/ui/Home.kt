@@ -25,6 +25,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -153,6 +156,7 @@ private fun StatusLine(link: LinkState, battery: BatteryInfo?, radio: Radio, acc
         }, OsType.Status)
         // The clock folded into the line while the wheel walks the deck.
         if (time != null) OsText(time, OsType.Status, color = Os.Bone)
+        Row(verticalAlignment = Alignment.CenterVertically) {
         OsText(buildAnnotatedString {
             fun bars(level: Int) {
                 val bars = "▂▄▆█"
@@ -172,15 +176,53 @@ private fun StatusLine(link: LinkState, battery: BatteryInfo?, radio: Radio, acc
                 bars(radio.cell ?: 0)
             }
             if (wifi == null && !radio.sim) append(t("home.no_network"))
-            if (battery != null) {
-                append(" · ")
-                withStyle(SpanStyle(color = if (low) Os.Signal.copy(alpha = blinkA) else Os.Ash)) {
-                    append("${battery.percent}%")
-                    if (battery.plugged) append("↑")
-                }
-            }
         }, OsType.Status)
+        if (battery != null) {
+            Spacer(Modifier.width(8.dp))
+            BatteryMark(battery, low, blinkA)
+        }
+        }
     }
+}
+
+/**
+ * The charge, readable at arm's length: a drawn cell filled to the level (BONE; SIGNAL and blinking when low,
+ * SIGNAL with a bolt on the cable) and the percent in BONE, a little larger than the rest of the status line.
+ */
+@Composable
+private fun BatteryMark(b: BatteryInfo, low: Boolean, blinkA: Float) {
+    val tint = when {
+        b.plugged -> Os.Signal
+        low -> Os.Signal.copy(alpha = blinkA)
+        else -> Os.Bone
+    }
+    androidx.compose.foundation.Canvas(Modifier.size(26.dp, 13.dp)) {
+        val stroke = 1.5.dp.toPx()
+        val tip = 2.5.dp.toPx()
+        val body = androidx.compose.ui.geometry.Size(size.width - tip, size.height)
+        val r = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx())
+        drawRoundRect(Os.Bone2, size = body, cornerRadius = r, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+        drawRect(Os.Bone2, topLeft = androidx.compose.ui.geometry.Offset(body.width, size.height * .3f),
+            size = androidx.compose.ui.geometry.Size(tip, size.height * .4f))
+        val pad = stroke + 1.dp.toPx()
+        val inner = androidx.compose.ui.geometry.Size(body.width - 2 * pad, body.height - 2 * pad)
+        val level = b.percent.coerceIn(0, 100) / 100f
+        drawRect(tint, topLeft = androidx.compose.ui.geometry.Offset(pad, pad),
+            size = androidx.compose.ui.geometry.Size(maxOf(inner.width * level, 1.5.dp.toPx()), inner.height))
+        if (b.plugged) {
+            // A bolt across the middle, cut out in VOID so it shows over the fill.
+            val w = body.width; val h = body.height
+            val bolt = androidx.compose.ui.graphics.Path().apply {
+                moveTo(w * .56f, h * .08f); lineTo(w * .34f, h * .56f); lineTo(w * .5f, h * .56f)
+                lineTo(w * .44f, h * .92f); lineTo(w * .66f, h * .44f); lineTo(w * .5f, h * .44f); close()
+            }
+            drawPath(bolt, Os.Void, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke * 1.6f))
+            drawPath(bolt, Os.Bone)
+        }
+    }
+    Spacer(Modifier.width(5.dp))
+    OsText("${b.percent}%", OsType.Status.copy(fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+        letterSpacing = 0.sp), color = tint)
 }
 
 /** The operator in the status line: upper case, short (`BOOST`, `T-MOBILE`); `SIM` while there is no network. */

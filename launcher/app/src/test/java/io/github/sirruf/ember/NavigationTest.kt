@@ -433,6 +433,13 @@ class NavigationTest {
         // back closes the menu, then the chat
         assertEquals(false, menu.go(hw(R1Event.Back)).first.chatMenu)
     }
+
+    @Test fun idleCameraClosesUnlessTheAssistantIsBusy() {
+        val cam = start.go(hw(R1Event.Double)).first
+        assertEquals(Screen.Clock, reduce(cam.copy(cameraMenu = true), UiEvent.CameraIdle).first.screen)
+        assertTrue(reduce(cam.copy(chatBusy = true), UiEvent.CameraIdle).first.screen is Screen.Camera)
+        assertEquals(Screen.Clock, reduce(start, UiEvent.CameraIdle).first.screen)
+    }
 }
 
 class OpenAppTest {

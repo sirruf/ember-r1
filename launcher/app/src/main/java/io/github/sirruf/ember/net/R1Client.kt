@@ -19,9 +19,14 @@ class HttpError(val status: Int, val code: String) : IOException("HTTP $status $
  * Talks to r1-server (protocol r1-v2): every request is signed by the Keystore key, its body and the
  * reply are encrypted for the server key received at pairing. The device key never leaves Keystore.
  */
-class R1Client(context: Context, private val key: DeviceKey = DeviceKey()) {
+class R1Client(context: Context) {
     private val prefs = context.getSharedPreferences("r1-pairing", Context.MODE_PRIVATE)
     private val random = SecureRandom()
+
+    /** The device key of the current pairing. Its alias alternates (r1-device ↔ r1-device-b) so a new pairing makes
+     *  its key next to the old one: a failed pairing (no network, an expired code) leaves the old pairing working. */
+    @Volatile private var keyAlias: String = prefs.getString("key_alias", null) ?: ALIAS_A
+    @Volatile private var key = DeviceKey(keyAlias)
 
     fun pairing(): Pairing? {
         val url = prefs.getString("url", null) ?: return null
@@ -32,7 +37,9 @@ class R1Client(context: Context, private val key: DeviceKey = DeviceKey()) {
     }
 
     suspend fun pair(input: R1Protocol.PairInput): Pairing = withContext(Dispatchers.IO) {
-        val spki = key.regenerate()
+        val newAlias = if (keyAlias == ALIAS_A) ALIAS_B else ALIAS_A
+        val newKey = DeviceKey(newAlias)
+        val spki = newKey.regenerate()
         val body = JSONObject()
             .put("code", input.code)
             .put("public_key", R1Protocol.b64u(spki))
@@ -50,16 +57,20 @@ class R1Client(context: Context, private val key: DeviceKey = DeviceKey()) {
             prefs.edit()
                 .putString("url", p.url).putString("device_id", p.deviceId)
                 .putLong("expires_at", p.expiresAt).putString("server_key", serverKey)
-                .apply()
+                .putString("key_alias", newAlias)
+                .commit()
+            key.delete()
+            keyAlias = newAlias; key = newKey
             p
         } catch (e: Exception) {
-            key.delete(); throw e
+            newKey.delete(); throw e // the old pairing stays
         }
     }
 
     fun forget() {
         prefs.edit().clear().apply()
-        key.delete()
+        DeviceKey(ALIAS_A).delete(); DeviceKey(ALIAS_B).delete()
+        keyAlias = ALIAS_A; key = DeviceKey(ALIAS_A)
     }
 
     /** A signed, encrypted request. Returns the decrypted reply. */
@@ -264,5 +275,10 @@ class R1Client(context: Context, private val key: DeviceKey = DeviceKey()) {
         } finally {
             c.disconnect()
         }
+    }
+
+    private companion object {
+        const val ALIAS_A = "r1-device" // the only alias up to 0.11.36: existing pairings keep working
+        const val ALIAS_B = "r1-device-b"
     }
 }

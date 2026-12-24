@@ -1,4 +1,8 @@
-# Building and flashing the EMBER image
+# Building and flashing the EMBER 0.1 image
+
+> **This page is about EMBER 0.1**, the system built from a dump of rabbitOS v2.3.1 (Android 13), and its
+> over-the-air updates. For EMBER 0.2 (Android 16), which needs no dump and has a ready-made image, read
+> [installing.md](installing.md). The commands below use `image/install.sh 0.1`.
 
 > **Read this whole page before you write anything to a device.** Flashing replaces your R1's system with
 > software nobody supports. The restore path below has worked, but it depends on the dump you make in step 1.
@@ -11,9 +15,9 @@ launcher, builds the image and flashes it. It stops and asks before every write 
 
 ```sh
 export DUMP=/path/to/your-r1-dump/partitions
-image/install.sh doctor    # read-only check
-image/install.sh build     # up to work/out, no device needed
-image/install.sh flash     # needs the unlocked R1; asks before each write
+image/install.sh 0.1 doctor    # read-only check
+image/install.sh 0.1 build     # up to work/out, no device needed
+image/install.sh 0.1 flash     # needs the unlocked R1; asks before each write
 ```
 
 The launcher comes from `APK=` if you set it, then from your own release build, then from the latest

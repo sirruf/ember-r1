@@ -1,9 +1,9 @@
 """EMBER branding for the Rabbit R1: MTK logo partition, boot and shutdown animations.
 
 Same look as the launcher's boot screen: Void background, three dashed SIGNAL rings around «R1», EMBER//OS in Tektur.
-    python make_branding.py <stock logo.bin> <out dir>
-Writes logo.bin (same layout as stock: 60 images, only the Rabbit ones replaced), bootanimation.zip,
-shutdownanimation.zip and preview.png.
+    python make_branding.py [<stock logo.bin>] <out dir>
+Writes bootanimation.zip and shutdownanimation.zip; with the stock logo partition also logo.bin (same layout as
+stock: 60 images, only the Rabbit ones replaced) and preview.png.
 """
 import math
 import struct
@@ -195,13 +195,16 @@ def animations():
 
 
 def main():
-    stock, out = Path(sys.argv[1]).read_bytes(), Path(sys.argv[2])
+    out = Path(sys.argv[-1])
     out.mkdir(parents=True, exist_ok=True)
-    logo, repl = build_logo(stock)
-    (out / "logo.bin").write_bytes(logo)
     boot, shut = animations()
     (out / "bootanimation.zip").write_bytes(boot)
     (out / "shutdownanimation.zip").write_bytes(shut)
+    if len(sys.argv) < 3:  # no stock logo partition: the animations only
+        print("ok", out)
+        return
+    logo, repl = build_logo(Path(sys.argv[1]).read_bytes())
+    (out / "logo.bin").write_bytes(logo)
     picks = [repl[0], repl[2], repl[25], repl[43]]
     sheet = Image.new("RGB", (W * 4 + 30, H + 20), (60, 60, 60))
     for i, im in enumerate(picks):

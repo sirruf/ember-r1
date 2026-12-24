@@ -1,0 +1,31 @@
+# EMBER: adb over USB on the Rabbit R1 with Android 16.
+#
+# Rabbit's vendor (/vendor/etc/init/hw/init.mt6765.usb.rc, ro.vendor.cua.enable=1) adds its "CUA" USB mode:
+# HID keyboard + mouse + WebUSB. EMBER 0.1 (Android 13) turned it off with a product prop; Android 16 ignores
+# product's ro.vendor.* overrides, and with CUA on:
+#  - adb is built as "ADB+CUA" (sys.usb.state=adb,cua), and /vendor/etc/init/webusbd.rc then blocks init for
+#    20 s waiting for /dev/hidg* that never appear; the USB gadget HAL gives up first and resets USB — in a loop;
+#  - whenever USB is idle (sys.usb.state=none) it sets up pure CUA (PID 0x2304) on f1..f3, which stops adb from
+#    taking f1.
+# Rules here run after the vendor's hw rc ones for the same trigger (init.rc imports those first).
+
+# The vendor's adb/mtp/ptp/rndis handlers all need vendor.usb.acm_enable 0 or 1 (ACM is a MediaTek debug port
+# we never use). Any other value leaves those functions to AOSP's init.usb.configfs.rc: plain adb, no CUA.
+on boot
+    setprop vendor.usb.acm_enable off
+
+on property:vendor.usb.acm_enable=0
+    setprop vendor.usb.acm_enable off
+
+# AOSP's handler does not set a product id; the vendor's pure-ADB one would have used 0x201C.
+on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/idProduct 0x201C
+
+# Pure CUA was just set up: take it apart and ask for adb (EMBER keeps adb on, key in /adb_keys).
+on property:sys.usb.config=cua && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    rm /config/usb_gadget/g1/configs/b.1/f2
+    rm /config/usb_gadget/g1/configs/b.1/f3
+    rm /config/usb_gadget/g1/configs/b.1/f4
+    setprop sys.usb.config adb

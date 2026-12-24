@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lineage_version">Versión del sistema base</string>
+    <string name="lineage_api_level">Nivel de API del sistema base</string>
+    <string name="lineage_updates">Actualizaciones del sistema</string>
+    <string name="lineageos_system_label">Sistema EMBER</string>
+    <string name="permlab_writeSettings">modificar los ajustes ampliados del sistema</string>
+    <string name="permdesc_writeSettings">Permite que una aplicación modifique los ajustes ampliados del sistema.</string>
+    <string name="permlab_writeSecureSettings">modificar los ajustes de seguridad ampliados del sistema</string>
+    <string name="permdesc_writeSecureSettings">Permite que una aplicación modifique los ajustes de seguridad ampliados del sistema. No es para aplicaciones normales.</string>
+    <string name="permdesc_useHardwareFramework">Permite que una aplicación acceda al framework de hardware ampliado.</string>
+</resources>

@@ -394,6 +394,8 @@ sealed interface UiEvent {
     data class SpeechRefined(val text: String?) : UiEvent
     data class SpeechFailed(val reason: String) : UiEvent
     data object ClearFlash : UiEvent
+    /** Nothing pressed or touched on the camera for [CAMERA_IDLE_MS]: back to where it was opened from, so the screen can sleep. */
+    data object CameraIdle : UiEvent
     /** A short note from outside the reducer (camera «Снято»). */
     /** A pop-up line; [log] — keep it in the shade's notifications, [mesh] — the chat it opens there. */
     data class Note(val text: String, val log: Boolean = false, val mesh: String? = null, val at: Long = System.currentTimeMillis(),
@@ -861,6 +863,9 @@ private fun reduceStep(s: UiState, e: UiEvent): Pair<UiState, List<Effect>> {
             else if (state.screen == Screen.Notes && state.listen != null) state.copy(listen = null, flash = t("navigation.not_recognized")) to emptyList()
             else state to emptyList()
         UiEvent.ClearFlash -> state to emptyList()
+        UiEvent.CameraIdle -> (state.screen as? Screen.Camera)?.takeIf { state.listen == null && !state.voice && !state.chatBusy }
+            ?.let { state.copy(screen = it.returnTo, cameraMenu = false, cameraThumbSel = false, cameraHold = false, cameraQr = null, cameraQrArmed = false) to emptyList() }
+            ?: (state to emptyList())
         is UiEvent.Note -> state.copy(flash = if (e.pop) e.text else state.flash,
             log = if (e.log) (listOf(LogEntry(e.at, e.text, e.mesh)) + state.log).take(LOG_MAX) else state.log) to emptyList()
         is UiEvent.FlipCards -> if (state.screen == Screen.Device(io.github.sirruf.ember.accessory.AccKind.Flipper)) state.copy(flipCards = true, pageIndex = 0) to emptyList() else state to emptyList()
@@ -1242,6 +1247,9 @@ private fun openLog(s: UiState): Pair<UiState, List<Effect>> {
     return s.copy(shade = false, screen = Screen.Device(io.github.sirruf.ember.accessory.AccKind.Mesh), mesh = MeshView.Chat(key),
         pageIndex = 0, pageNudge = 0, pageEdit = false, listen = null) to emptyList()
 }
+
+/** The camera keeps the screen on; this long with no key or touch it closes (2026-12-23: 25 min in a pocket took 10%). */
+const val CAMERA_IDLE_MS = 120_000L
 
 private fun openCamera(s: UiState): Pair<UiState, List<Effect>> =
     s.copy(screen = Screen.Camera(s.screen), cameraQr = null, cameraQrArmed = false, cameraThumb = false, cameraThumbSel = false, cameraMenu = false,

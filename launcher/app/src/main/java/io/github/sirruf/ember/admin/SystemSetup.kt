@@ -15,7 +15,10 @@ import android.util.Log
  * EMBER keeps a few system switches on. The launcher lives in /system/priv-app with WRITE_SECURE_SETTINGS
  * (privapp allowlist in the image), so it needs no device owner for this:
  *  - USB debugging: something in the stock system turns adb_enabled off after boot; we turn it back on;
- *  - location on (Wi-Fi scan results need it), Wi-Fi on.
+ *  - location on (Wi-Fi scan results need it), Wi-Fi on;
+ *  - setup marked done: EMBER 0.2's image has no setup wizard (the launcher is the first screen), and until
+ *    device_provisioned and user_setup_complete are 1 Android holds back heads-up notifications, some intents
+ *    and the quick settings.
  */
 object SystemSetup {
     private const val TAG = "EmberSetup"
@@ -49,7 +52,12 @@ object SystemSetup {
         if (canWriteSecure(app)) {
             val cr = app.contentResolver
             runCatching { Settings.Global.putInt(cr, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 1) }
+            runCatching {
+                if (Settings.Global.getInt(cr, Settings.Global.DEVICE_PROVISIONED, 0) != 1) Settings.Global.putInt(cr, Settings.Global.DEVICE_PROVISIONED, 1)
+                if (Settings.Secure.getInt(cr, "user_setup_complete", 0) != 1) Settings.Secure.putInt(cr, "user_setup_complete", 1)
+            }.onFailure { Log.w(TAG, "provisioned: $it") }
             ensureAdb(app)
+            ensureKeyboard(app)
             // Windows do not slide in over a white backdrop: the launcher draws its own power-on (ui/PowerOn.kt).
             runCatching { if (Settings.Global.getFloat(cr, Settings.Global.TRANSITION_ANIMATION_SCALE, 1f) != 0f) Settings.Global.putFloat(cr, Settings.Global.TRANSITION_ANIMATION_SCALE, 0f) }
             @Suppress("DEPRECATION")
@@ -71,6 +79,36 @@ object SystemSetup {
             @Suppress("DEPRECATION")
             if (Offline.wifiWanted(app)) runCatching { if (!wm.isWifiEnabled) wm.isWifiEnabled = true }.onFailure { Log.w(TAG, "wifi: $it") }
         }
+    }
+
+    /**
+     * A keyboard for text fields outside the launcher (a Wi-Fi sign-in page, Android's own screens). The EMBER 0.2 image
+     * has AnySoftKeyboard but no LatinIME, and Android enables no keyboard by itself then: after a reset none was on and
+     * a portal's form could not be filled (2026-12-23). When the current one is missing, AnySoftKeyboard (or else the
+     * first system keyboard) is enabled and made the default; a keyboard the user picked stays.
+     */
+    internal fun ensureKeyboard(context: Context) = runCatching {
+        val imm = context.getSystemService(android.view.inputmethod.InputMethodManager::class.java) ?: return@runCatching
+        val ids = imm.inputMethodList.map { it.id }
+        val cr = context.contentResolver
+        val cur = Settings.Secure.getString(cr, Settings.Secure.DEFAULT_INPUT_METHOD)
+        if (cur != null && cur in ids) return@runCatching
+        val pick = pickKeyboard(ids) ?: return@runCatching
+        val enabled = Settings.Secure.getString(cr, Settings.Secure.ENABLED_INPUT_METHODS).orEmpty()
+        Settings.Secure.putString(cr, Settings.Secure.ENABLED_INPUT_METHODS, withKeyboard(enabled, pick))
+        Settings.Secure.putString(cr, Settings.Secure.DEFAULT_INPUT_METHOD, pick)
+        Log.i(TAG, "keyboard: $pick")
+    }.onFailure { Log.w(TAG, "keyboard: $it") }
+
+    internal const val ASK = "com.menny.android.anysoftkeyboard/.SoftKeyboard"
+
+    /** AnySoftKeyboard when it is there, else the first keyboard Android lists (null — none at all). */
+    internal fun pickKeyboard(ids: List<String>): String? = ids.firstOrNull { it == ASK } ?: ids.firstOrNull()
+
+    /** ENABLED_INPUT_METHODS («id;subtype:id») with [id] in it, the others kept. */
+    internal fun withKeyboard(enabled: String, id: String): String {
+        val parts = enabled.split(':').filter { it.isNotBlank() }
+        return if (parts.any { it.substringBefore(';') == id }) parts.joinToString(":") else (parts + id).joinToString(":")
     }
 
     private fun ensureAdb(context: Context) {

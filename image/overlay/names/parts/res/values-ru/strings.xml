@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lineageparts_title">Расширенные настройки</string>
+    <string name="privacy_settings_category">Система</string>
+    <string name="anonymous_statistics_title">Статистика базовой системы</string>
+    <string name="anonymous_statistics_summary">Отправлять анонимную статистику разработчикам базовой системы</string>
+    <string name="egg_title">Пасхалка</string>
+    <string name="trust_feature_security_patches_explain">Исправления безопасности ежемесячно выпускаются Google совместно с поставщиками SoC для устранения уязвимостей в системе, которые могут быть использованы вредоносными приложениями для обхода ограничений безопасности и нанесения необратимого повреждения вашему устройству. Исправления, предоставляемые Google, применяются каждый месяц на всех поддерживаемых устройствах, но исправления для проприетарного кода могут применяться только производителем вашего устройства. Чтобы устройство оставалось в безопасности, обновляйте EMBER.</string>
+</resources>

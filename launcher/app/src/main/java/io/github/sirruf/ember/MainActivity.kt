@@ -346,6 +346,16 @@ private fun Root(vm: MainViewModel) {
     val awake = state.listen != null || state.chatBusy || state.screen is Screen.Camera || ringingNow != null ||
         update is io.github.sirruf.ember.update.UpdateState.Downloading || update is io.github.sirruf.ember.update.UpdateState.Installing
     LaunchedEffect(awake) { (activity as? MainActivity)?.keepAwake(awake) }
+    // The camera keeps the screen on only while it is used: idle for CAMERA_IDLE_MS, it closes.
+    LaunchedEffect(state.screen is Screen.Camera) {
+        val main = activity as? MainActivity ?: return@LaunchedEffect
+        if (state.screen !is Screen.Camera) return@LaunchedEffect
+        main.inputAt.longValue = SystemClock.uptimeMillis()
+        while (true) {
+            delay(5_000)
+            if (SystemClock.uptimeMillis() - main.inputAt.longValue >= io.github.sirruf.ember.app.CAMERA_IDLE_MS) vm.dispatch(UiEvent.CameraIdle)
+        }
+    }
 
     // What the lists of «Плеер» do.
     val listen = remember(vm) {

@@ -59,6 +59,10 @@
          and KeyboardPack reinstalls it on every start. -->
     <queries>
         <package android:name="io.github.sirruf.ember.keyboard.ru" />
+        <!-- The system keyboards (SystemSetup.ensureKeyboard turns one on): without this the list is empty. -->
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
     </queries>
 
     <application
@@ -67,6 +71,23 @@
         android:supportsRtl="false"
         android:networkSecurityConfig="@xml/network_security"
         android:theme="@style/Theme.Ember">
+
+        <!-- HOME while the R1 boots, before the user's storage is unlocked (BootHold.kt): black instead of
+             Android's «Запуск устройства…». Lower priority than MainActivity, so it is HOME only before unlock. -->
+        <activity
+            android:name=".BootHold"
+            android:exported="true"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:screenOrientation="portrait"
+            android:stateNotNeeded="true">
+            <intent-filter android:priority="-100">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <!-- HOME launcher: the only UI on the device. Portrait 480x640. -->
         <activity

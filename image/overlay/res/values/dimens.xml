@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No system status bar: the launcher draws its own status line (time, network, battery). Without this
+         LineageOS's bar shows over the launcher whenever a notification pops up, and in the gap during boot. -->
+    <dimen name="status_bar_height_default">0dp</dimen>
+    <dimen name="status_bar_height_portrait">0dp</dimen>
+    <dimen name="status_bar_height_landscape">0dp</dimen>
+</resources>

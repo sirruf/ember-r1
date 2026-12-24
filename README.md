@@ -1,8 +1,8 @@
 # EMBER for the Rabbit R1
 
 EMBER turns the [Rabbit R1](https://www.rabbit.tech/) into a pocket device that runs on its own terms: an Android
-launcher built around the R1's scroll wheel and side button, a lightly modified system image, and a small server
-you host yourself for speech, the assistant, maps and updates.
+launcher built around the R1's scroll wheel and side button, an Android 16 system image built on a LineageOS GSI,
+and a small server you host yourself for speech, the assistant, maps and updates.
 
 It is a personal project made public. It runs every day on one R1. It is not a product, and nothing here is endorsed
 by Rabbit Inc.
@@ -18,9 +18,9 @@ bills you, through your own key.
 >   and the [limited warranty & return policy](https://www.rabbit.tech/warranty-and-return).
 > - Rabbit support does not help with unlocking or with third-party software, and neither can anyone here.
 > - Unlocking the bootloader **erases everything on the device**.
-> - A mistake while flashing can leave the R1 unable to boot. Make the full dump first. To go back, use
->   `image/flash.sh restore`, or the official [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/)
->   with a [stock rabbitOS release](https://github.com/rabbit-hmi-oss/firmware/releases).
+> - A mistake while flashing can leave the R1 unable to boot. To go back, use the official
+>   [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/) with a
+>   [stock rabbitOS release](https://github.com/rabbit-hmi-oss/firmware/releases).
 > - EMBER comes with **no warranty of any kind** (GPL-3.0, sections 15 and 16). You use it at your own risk.
 > - **Don't rely on the R1 for emergency calls.** Calling is not tested.
 > - The radio and card features only listen and read. Read only cards that are yours, and follow your local
@@ -72,8 +72,12 @@ More screens: [docs/screenshots](docs/screenshots/README.md).
 
 ## Status and limits
 
-- **One device model.** Only the Rabbit R1 (MT6765, rabbit_OS v2.3.1 base) is supported. Kernel, vendor and boot
-  stay stock; EMBER replaces the launcher and a few system parts.
+- **One device model.** Only the Rabbit R1 (MT6765) is supported. Rabbit's kernel, vendor, boot and modem stay
+  on the device; EMBER 0.2 replaces the system with Android 16 from the
+  [LineageOS 23.2 GSI by MisterZtr](https://github.com/MisterZtr/LineageOS_gsi), with the EMBER launcher built in.
+  EMBER is not LineageOS and is not supported by the LineageOS project.
+- **Unofficial keys.** The system is signed with the GSI builder's test keys, like most GSIs. A build from source
+  with EMBER's own platform keys is planned.
 - **Calls are not tested yet.** The code is there, but the carriers tried so far (Boost and AT&T in the US) keep the R1
   off VoLTE, so the launcher hides calling until the modem can actually place a call. Texts and data work.
 - **Languages:** the interface is English, Russian and Spanish.
@@ -87,23 +91,27 @@ More screens: [docs/screenshots](docs/screenshots/README.md).
 |---|---|
 | Understand how the pieces fit | [docs/architecture.md](docs/architecture.md) |
 | Build the launcher | [docs/building-the-launcher.md](docs/building-the-launcher.md) |
-| Build and flash the system image | [docs/building-the-image.md](docs/building-the-image.md) |
+| Install EMBER on your R1 | [docs/installing.md](docs/installing.md) |
+| Build the system image yourself | [docs/installing.md](docs/installing.md#building-the-image-yourself), [docs/building-the-image.md](docs/building-the-image.md) (0.1) |
 | Run your own server | [docs/server.md](docs/server.md) |
 | Know what is protected and how | [docs/security-model.md](docs/security-model.md) |
 
-**Installing.** Read the warning at the top first. Then one script takes you from your R1's dump to EMBER on the
-device. It checks the tools, makes your keys, takes the launcher from
-[Releases](https://github.com/sirruf/ember-r1/releases) (or your own build), builds the image and flashes it. It asks
-before every write:
+**Installing.** Read the warning at the top first, then [docs/installing.md](docs/installing.md). With an unlocked
+R1, one script downloads the system image from [Releases](https://github.com/sirruf/ember-r1/releases), checks it
+and flashes it. It asks before every write:
 
 ```sh
-export DUMP=/path/to/your-r1-dump/partitions   # your own R1's full dump: docs/building-the-image.md, step 1
-image/install.sh doctor                         # check everything first, nothing is written
-image/install.sh                                # build, then flash (asks before each write)
+image/install.sh doctor    # check the tools, nothing is written
+image/install.sh           # download the system image, then flash it (asks before each write)
 ```
 
-There is no ready-made system image to download. It would contain Rabbit's own software, which only Rabbit may
-distribute, so you build yours from your own device's dump.
+To update EMBER 0.2, run `image/install.sh` again and keep your data (answer *n* to erasing). Rarely such an update
+ends in recovery and only a factory reset helps: see [Updating EMBER 0.2](docs/installing.md#updating-ember-02).
+
+The image contains no Rabbit software: Rabbit's own partitions stay on your R1 and are not replaced. If you would
+rather not trust a download, `image/install.sh build` makes the same image from the GSI and the launcher.
+EMBER 0.1, the older system built from a dump of rabbitOS, is still there for those who run it
+(`image/install.sh 0.1`, [docs/building-the-image.md](docs/building-the-image.md)); its images are never published.
 
 The launcher APK in Releases leaves out the English and Russian voices, because their licences are unclear. The
 R1 downloads them once over Wi-Fi from their Hugging Face exports and checks each file by SHA-256.
@@ -122,7 +130,7 @@ docker compose -f server/docker-compose.yml exec r1 r1-server pair   # then scan
 ```
 launcher/   Android launcher (Kotlin, Jetpack Compose), the Russian keyboard pack, system API stubs
 server/     r1-server (Python, FastAPI): pairing, signed and encrypted API, assistant, speech, maps, updates
-image/      scripts that build the EMBER system image and OTA payloads from your own stock dump
+image/      scripts that build the EMBER system image (0.2 from the GSI; 0.1 and its OTAs from your own dump), install.sh
 ota/        the Linux container that runs AOSP's payload generator (Apache-2.0 code from AOSP)
 flipper/    EMBER Air (Sub-GHz) and EMBER Card (NFC/RFID) apps for the Flipper Zero
 tools/      fetch_assets.py, a minimal super.img unpacker, an offline-assistant benchmark
@@ -133,8 +141,10 @@ docs/       the documentation
 
 EMBER is free software under the [GNU General Public License v3.0](LICENSE). The launcher bundles espeak-ng
 data (GPL-3.0) and the Flipper apps are GPL-3.0 as well. Third-party components keep their own licences: see
-[THIRD_PARTY.md](THIRD_PARTY.md).
+[THIRD_PARTY.md](THIRD_PARTY.md). The released system image is the LineageOS GSI with EMBER's changes; its sources
+are LineageOS, TrebleDroid and MisterZtr's patches, linked there.
 
 "Rabbit" and "R1" are trademarks of Rabbit Inc., used here only to say which device this runs on. EMBER contains
-no Rabbit software. The image scripts work on a dump you make of your own device, and nothing from that dump is
-published here.
+no Rabbit software. The EMBER 0.1 scripts work on a dump you make of your own device, and nothing from that dump
+is published here. LineageOS is a trademark of LineageOS LLC; EMBER is not affiliated with or endorsed by the
+LineageOS project.

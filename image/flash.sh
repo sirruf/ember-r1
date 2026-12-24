@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 DUMP=${DUMP:?set DUMP to the folder with your own rabbit_OS partition dump (docs/building-the-image.md)}
-OUT=work/out
+OUT=${OUT:-work/out}   # OUT=work/out-gsi for EMBER 0.2 (build_system_gsi.sh)
 FB=${FB:-fastboot}
 
 var() { $FB getvar "$1" 2>&1 | awk -F': ' -v k="$1" '$1==k {print $2; exit}' | tr -d '\r '; }
@@ -47,8 +47,8 @@ case "${1:-}" in
     [ "$(var current-slot)" = a ] || { echo "the active slot is not a"; exit 1; }
     (cd "$OUT" && shasum -a 256 -c SHA256SUMS)
     for c in system_a-cow product_a-cow vendor_a-cow; do $FB delete-logical-partition "$c" 2>/dev/null || true; done
-    $FB flash system_a "$OUT/system_a.img"
-    $FB flash product_a "$OUT/product_a.img"
+    $FB -S 64M flash system_a "$OUT/system_a.img"   # 256 MB pieces drop the R1's USB link now and then
+    [ ! -f "$OUT/product_a.img" ] || $FB flash product_a "$OUT/product_a.img"   # EMBER 0.2 published: system only
     $FB reboot
     echo "ok: the R1 reboots into EMBER. The first boot takes longer. Then: adb devices"
     ;;
