@@ -100,7 +100,7 @@ middle of a write. If a write fails anyway, run the same command again, and avoi
 
 You don't have to trust the released image. `image/install.sh build` makes the same one from the GSI (downloaded
 from MisterZtr's SourceForge and checked by SHA-256) and the launcher (your own release build, or the latest
-release). It needs the tools listed by `image/install.sh doctor`, then:
+release). It needs the tools listed by `image/install.sh doctor build`, then:
 
 ```sh
 python3 tools/fetch_assets.py --image --no-voices   # the keyboard for the image

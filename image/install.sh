@@ -3,7 +3,8 @@
 #
 # EMBER 0.2 (Android 16, built on a LineageOS GSI): no dump of your R1 is needed.
 #   image/install.sh            get the system image (or use the one you built), then flash it
-#   image/install.sh doctor     only check the tools
+#   image/install.sh doctor     only check the tools for getting and flashing the image
+#   image/install.sh doctor build   also the tools for building the image yourself
 #   image/install.sh get        only download the system image of the newest release that has one, checked by its
 #                               .sha256 (no device needed)
 #   image/install.sh build      build the system image yourself from the GSI and the launcher (build_system_gsi.sh)
@@ -260,7 +261,7 @@ if [ "$LEGACY" = 1 ]; then
   esac
 else
   case "${1:-all}" in
-    doctor) doctor2 build ;;
+    doctor) doctor2 "${2:-}" ;;
     get)    get ;;
     build)  build2 ;;
     flash)  doctor2; flash2 ;;
