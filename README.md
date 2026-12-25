@@ -59,6 +59,7 @@ More screens: [docs/screenshots](docs/screenshots/README.md).
 - Flipper Zero over BLE: device info, a live mirror of its screen, NFC/125 kHz card reading and Sub-GHz
   listening through two small companion apps (`flipper/`).
 - Netrunner: the Wi-Fi networks, Bluetooth devices and trackers around, with a hot/cold finder.
+- Two games for idle minutes, Snake and 2048, played with the wheel, the side button or swipes.
 - A network speed test, Wi-Fi with captive-portal sign-in, cellular settings and APNs, encrypted daily backups.
 
 **With your server** (`server/`, Docker)

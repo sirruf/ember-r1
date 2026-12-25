@@ -36,7 +36,7 @@ fun goesBack(old: UiState, new: UiState): Boolean {
 /** How deep a screen sits. */
 fun depth(s: Screen): Int = when (s) {
     Screen.Clock -> 0
-    Screen.Settings, Screen.Chat, Screen.Player, Screen.Alarms, Screen.Notes, Screen.Sms, Screen.Photos, Screen.Netrunner, Screen.Recorder, Screen.Focus, Screen.Map, is Screen.Device -> 2
+    Screen.Settings, Screen.Chat, Screen.Player, Screen.Alarms, Screen.Notes, Screen.Sms, Screen.Photos, Screen.Netrunner, Screen.Recorder, Screen.Focus, Screen.Map, is Screen.Device, is Screen.Game -> 2
     is Screen.Settings2, is Screen.Camera, is Screen.Portal, is Screen.WebLogin, Screen.Podcasts, Screen.Radio -> 3
     is Screen.Qr -> if (s.raw == null) 3 else 4
     is Screen.Call -> 4

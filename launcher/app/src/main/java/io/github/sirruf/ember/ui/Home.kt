@@ -282,6 +282,9 @@ private fun deckValue(d: DeckId, timer: Alarm?, next: Alarm?, nowMs: Long, notes
     DeckId.Player -> if (playing?.playing == true) "▶" else ""
     DeckId.Photos -> if (photos > 0) "$photos" else "—"
     DeckId.Netrunner -> ""
+    DeckId.Snake -> best(io.github.sirruf.ember.game.Games.snakeBest.value)
+    DeckId.Tiles -> best(io.github.sirruf.ember.game.Games.tilesBest.value)
+    DeckId.Games -> "›"
     DeckId.Map -> if (places > 0) "◉ $places" else ""
     DeckId.Focus -> io.github.sirruf.ember.focus.Focus.state.value.let { f ->
         when {
@@ -300,6 +303,9 @@ private fun deckValue(d: DeckId, timer: Alarm?, next: Alarm?, nowMs: Long, notes
     ).firstOrNull()?.let { "$it ›" } ?: "›"
     DeckId.Air -> if (meshUnread > 0) t("home.new", "meshunread" to meshUnread) + " ›" else "›"
 }
+
+/** A game's record. */
+private fun best(n: Int) = if (n > 0) "★ $n" else "—"
 
 private fun countdown(ms: Long): String {
     val s = (ms.coerceAtLeast(0) + 999) / 1000

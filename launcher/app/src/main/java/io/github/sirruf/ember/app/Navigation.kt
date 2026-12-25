@@ -64,6 +64,8 @@ sealed interface Screen {
     data object Recorder : Screen
     /** Pomodoro (its state lives in [io.github.sirruf.ember.focus.Focus]). */
     data object Focus : Screen
+    /** A game (its state lives in [io.github.sirruf.ember.game.Games]). */
+    data class Game(val kind: GameKind) : Screen
     /** The map: wheel zooms, a finger moves it, the button finds me; [UiState.mapPin] — a point to show. */
     data object Map : Screen
     /** Podcasts (from Radio); [UiState.pod] — which view. */
@@ -77,6 +79,8 @@ sealed interface Screen {
     /** Sign-in to the server's owner page [base]: the number to compare ([UiState.webAsk]); the press lets the browser in. */
     data class WebLogin(val base: String, val id: String, val returnTo: Screen) : Screen
 }
+
+enum class GameKind { Snake, Tiles }
 
 /** Where a sign-in to the owner page is. */
 sealed interface WebAsk {
@@ -107,9 +111,12 @@ enum class DeckId(private val key: String) {
     Map("deck.map"),
     Mesh("deck.mesh"),
     Flipper("deck.flipper"),
+    Snake("deck.snake"),
+    Tiles("deck.tiles"),
     /** Groups: a row of the home that opens a smaller list; back returns. */
     Media("deck.media"),
     Air("deck.air"),
+    Games("deck.games"),
     System("deck.settings");
 
     val title: String get() = t(key)
@@ -117,9 +124,9 @@ enum class DeckId(private val key: String) {
     val pinned: Boolean get() = this == Portal || this == Missed || this == Playing
 
     companion object {
-        val base = listOf(Assistant, Messages, Notes, Alarms, Player, Photos, Recorder, Focus, Netrunner, Map, System)
+        val base = listOf(Assistant, Messages, Notes, Alarms, Player, Photos, Recorder, Focus, Netrunner, Map, Snake, Tiles, System)
         /** What each group holds, in its order; Mesh and Flipper only while paired (they are in the deck then). */
-        val groups = mapOf(Media to listOf(Photos, Recorder, Focus), Air to listOf(Netrunner, Map, Mesh, Flipper))
+        val groups = mapOf(Media to listOf(Photos, Recorder, Focus), Air to listOf(Netrunner, Map, Mesh, Flipper), Games to listOf(Snake, Tiles))
         fun groupOf(d: DeckId): DeckId? = groups.entries.firstOrNull { d in it.value }?.key
         /** The rows the home shows: the top with each group as one row where its first member stands, or a group's own. */
         fun rows(deck: List<DeckId>, group: DeckId?): List<DeckId> =
@@ -951,6 +958,12 @@ private fun swipe(state: UiState, e: UiEvent): Pair<UiState, List<Effect>> = whe
     else -> state to emptyList()
 }
 
+/** A sideways swipe goes back here. Not in a game: there it is a move, and one begun beside the field must not leave it. */
+fun swipesBack(s: UiState): Boolean = s.screen !is Screen.Game || gameCovered(s)
+
+/** Something is over the game: it waits. */
+fun gameCovered(s: UiState): Boolean = s.shade || s.sos || s.voice || s.listen != null || s.player != SheetAt.Closed
+
 /** Where the bottom edge pulls the player out: not in the camera, not while the voice has the screen, not before the R1 is set up. */
 fun playerAllowed(s: UiState): Boolean = s.listen == null && !s.voice && !s.sos && !s.shade &&
     s.screen !is Screen.Camera && s.screen != Screen.Welcome && s.screen !is Screen.Tour
@@ -996,7 +1009,7 @@ private fun openApp(s0: UiState, app: String): Pair<UiState, List<Effect>> {
 }
 
 private fun openDeck(s: UiState, d: DeckId): Pair<UiState, List<Effect>> = when (d) {
-    DeckId.Media, DeckId.Air -> s.copy(deckGroup = d, deckIndex = 0, deckSeam = 0) to emptyList()
+    DeckId.Media, DeckId.Air, DeckId.Games -> s.copy(deckGroup = d, deckIndex = 0, deckSeam = 0) to emptyList()
     DeckId.Portal -> reduce(s, UiEvent.OpenPortal)
     DeckId.Assistant -> s.copy(screen = Screen.Chat, chatScroll = 0) to emptyList()
     DeckId.Mesh -> if (s.meshBlock != null) s.copy(flash = s.meshBlock) to emptyList() else s.copy(screen = Screen.Device(io.github.sirruf.ember.accessory.AccKind.Mesh), mesh = MeshView.Home, pageIndex = 0, pageEdit = false) to emptyList()
@@ -1010,6 +1023,8 @@ private fun openDeck(s: UiState, d: DeckId): Pair<UiState, List<Effect>> = when 
     DeckId.Photos -> s.copy(screen = Screen.Photos, pageIndex = 0, pageEdit = false) to emptyList()
     DeckId.Netrunner -> s.copy(screen = Screen.Netrunner, pageIndex = 0, hunt = null, pageEdit = false) to emptyList()
     DeckId.Focus -> s.copy(screen = Screen.Focus) to emptyList()
+    DeckId.Snake -> s.copy(screen = Screen.Game(GameKind.Snake)) to emptyList()
+    DeckId.Tiles -> s.copy(screen = Screen.Game(GameKind.Tiles)) to emptyList()
     DeckId.Map -> s.copy(screen = Screen.Map, pageNudge = 0) to emptyList()
     DeckId.Recorder -> s.copy(screen = Screen.Recorder, pageIndex = 0, recOpen = null, pageEdit = false) to emptyList()
     DeckId.System -> s.copy(screen = Screen.Settings) to emptyList()
@@ -1140,7 +1155,7 @@ private fun backStep(s: UiState): Pair<UiState, List<Effect>> {
             s.item != null -> s.copy(item = null, itemMenu = false) to none // an alarm's menu is its view
             else -> s.copy(screen = Screen.Clock) to none
         }
-        Screen.Focus -> s.copy(screen = Screen.Clock) to none
+        Screen.Focus, is Screen.Game -> s.copy(screen = Screen.Clock) to none
         Screen.Sms -> when {
             s.listen != null -> s.copy(listen = null, flash = t("navigation.cancelled")) to if (s.listen is ListenPhase.Recording) listOf(Effect.CancelListening) else none
             s.itemMenu -> s.copy(itemMenu = false, item = null) to none
@@ -1441,6 +1456,14 @@ private fun onHw(s: UiState, ev: R1Event): Pair<UiState, List<Effect>> {
             R1Event.WheelUp -> listWheel(s, -1).copy(pageIndex = (s.pageIndex - 1).coerceAtLeast(0)) to none
             R1Event.WheelDown -> listWheel(s, +1) to none
             R1Event.Press -> if (s.pageIndex < 0) s.copy(pageIndex = 0) to none else listPress(s)
+            else -> s to none
+        }
+        // A game has the wheel and the press; hold is the voice, as everywhere. No camera: two quick presses are two presses.
+        is Screen.Game -> when (ev) {
+            R1Event.Press -> s.copy(pagePress = s.pagePress + 1) to none
+            R1Event.WheelUp -> s.copy(pageNudge = s.pageNudge + 1) to none
+            R1Event.WheelDown -> s.copy(pageNudge = s.pageNudge - 1) to none
+            R1Event.LongStart -> startListen(s)
             else -> s to none
         }
         Screen.Focus -> when (ev) {

@@ -37,6 +37,11 @@ class SideButtonDetector(
     private var pendingDoubleAt: Long? = null
     /** Three presses (MESH SOS): on only while a node is paired — else a double would wait for a third. */
     var triple = false
+    /** In a game: a press is reported on its release, there is no double. The third quick one is still a triple. */
+    var quick = false
+        set(v) { if (field != v) quickCount = 0; field = v }
+    private var quickCount = 0
+    private var quickAt = 0L
 
     fun onDown(now: Long): List<R1Event> {
         if (down) return emptyList() // key repeat
@@ -50,6 +55,12 @@ class SideButtonDetector(
         if (!down) return emptyList()
         down = false
         if (longFired) return listOf(R1Event.LongEnd)
+        if (quick) {
+            quickCount = if (quickCount > 0 && downAt - quickAt <= doubleMs) quickCount + 1 else 1
+            quickAt = now
+            if (triple && quickCount == 3) { quickCount = 0; return listOf(R1Event.Triple) }
+            return listOf(R1Event.Press)
+        }
         val pd = pendingDoubleAt
         if (pd != null && now - pd <= doubleMs + longMs) { pendingDoubleAt = null; return listOf(R1Event.Triple) }
         val pending = pendingSingleAt

@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Self-update; silent as device owner -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -161,6 +162,7 @@
         <receiver android:name=".update.UpdateStatusReceiver" android:exported="false" />
         <receiver android:name=".recorder.RecPlans$RecPlanReceiver" android:exported="false" />
         <service android:name=".recorder.RecorderService" android:exported="false" android:foregroundServiceType="microphone" />
+        <service android:name=".audio.PlayService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <receiver android:name=".update.KeyboardPackReceiver" android:exported="false" />
 
         <!-- Device owner (set at provisioning): Wi-Fi networks, own permissions, location for scans. -->

@@ -289,13 +289,13 @@ class NavigationTest {
     @Test fun `home deck - the wheel walks the rows and stops at the ends, press opens the row`() {
         val down = { s: UiState, n: Int -> s.go(*Array(n) { hw(R1Event.WheelDown) }).first }
         assertEquals(0, start.go(hw(R1Event.WheelUp)).first.deckIndex) // the seam: a stop first
-        assertEquals(listOf(DeckId.Assistant, DeckId.Messages, DeckId.Notes, DeckId.Alarms, DeckId.Player, DeckId.Media, DeckId.Air, DeckId.System), start.home)
-        assertEquals(start.home.size - 1, down(start, 8).deckIndex) // the last row, then the stop
+        assertEquals(listOf(DeckId.Assistant, DeckId.Messages, DeckId.Notes, DeckId.Alarms, DeckId.Player, DeckId.Media, DeckId.Air, DeckId.Games, DeckId.System), start.home)
+        assertEquals(start.home.size - 1, down(start, 9).deckIndex) // the last row, then the stop
         assertEquals(Screen.Sms, down(start, 1).go(hw(R1Event.Press)).first.screen)
         assertEquals(Screen.Notes, down(start, 2).go(hw(R1Event.Press)).first.screen)
         assertEquals(Screen.Alarms, down(start, 3).go(hw(R1Event.Press)).first.screen)
         assertEquals(Screen.Player, down(start, 4).go(hw(R1Event.Press)).first.screen)
-        assertEquals(Screen.Settings, down(start, 7).go(hw(R1Event.Press)).first.screen)
+        assertEquals(Screen.Settings, down(start, 8).go(hw(R1Event.Press)).first.screen)
         // a group: the press opens its rows, the wheel walks them, back returns onto the group's row
         val media = down(start, 5).go(hw(R1Event.Press)).first
         assertEquals(Screen.Clock, media.screen); assertEquals(listOf(DeckId.Photos, DeckId.Recorder, DeckId.Focus), media.home)

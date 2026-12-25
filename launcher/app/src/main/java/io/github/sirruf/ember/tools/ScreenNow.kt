@@ -49,6 +49,7 @@ object ScreenNow {
             PodView.Home -> "Подписки на подкасты"
         }
         Screen.Player -> "Плеер"
+        is Screen.Game -> if (sc.kind == io.github.sirruf.ember.app.GameKind.Snake) "Игра «Змейка»" else "Игра 2048"
         Screen.Radio -> "Популярные радиостанции"
         Screen.Focus -> "Фокус (Pomodoro): " + when {
             d.focus.paused -> "на паузе, раунд ${d.focus.round} из ${d.focus.rounds}"

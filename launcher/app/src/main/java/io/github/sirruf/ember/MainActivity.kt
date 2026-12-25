@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
         io.github.sirruf.ember.ui.Wheel.load(this)
         io.github.sirruf.ember.ui.TextSize.load(this)
         io.github.sirruf.ember.focus.Focus.load(this)
+        io.github.sirruf.ember.game.Games.load(this)
         io.github.sirruf.ember.ui.Night.load(this)
         super.onCreate(savedInstanceState)
         // The screen sleeps by the system timeout (Settings → Display & time); it stays on only while something
@@ -77,6 +78,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { vm.sleep.collect { sleepNow() } }
         handleAlarm(intent)
         handlePhone(intent)
+        // In a game the press acts at once, not after the wait for a second one.
+        lifecycleScope.launch { vm.state.collect { side.quick = it.screen is Screen.Game && !io.github.sirruf.ember.app.gameCovered(it) } }
         // Three presses (SOS) only while a MESH node is paired.
         lifecycleScope.launch { vm.acc.state.collect { side.triple = io.github.sirruf.ember.accessory.AccKind.Mesh in it.kinds } }
         setContent {
@@ -204,6 +207,7 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         handler.removeCallbacks(sideTick)
         emit(side.reset())
+        io.github.sirruf.ember.game.Games.pause()
         super.onPause()
     }
 
@@ -343,8 +347,11 @@ private fun Root(vm: MainViewModel) {
     }
     LaunchedEffect(state.shade, state.player) { if (state.shade || state.player != SheetAt.Closed) vm.refreshQuick() }
     val ringingNow by vm.ringing.collectAsState()
-    val awake = state.listen != null || state.chatBusy || state.screen is Screen.Camera || ringingNow != null ||
+    val busy = state.listen != null || state.chatBusy || state.screen is Screen.Camera || ringingNow != null ||
         update is io.github.sirruf.ember.update.UpdateState.Downloading || update is io.github.sirruf.ember.update.UpdateState.Installing
+    // The snake may go straight for long with no key pressed.
+    val snake by io.github.sirruf.ember.game.Games.snake.collectAsState()
+    val awake = busy || snake.phase == io.github.sirruf.ember.game.SnakePhase.Running
     LaunchedEffect(awake) { (activity as? MainActivity)?.keepAwake(awake) }
     // The camera keeps the screen on only while it is used: idle for CAMERA_IDLE_MS, it closes.
     LaunchedEffect(state.screen is Screen.Camera) {
@@ -382,7 +389,7 @@ private fun Root(vm: MainViewModel) {
         ).pagePull(pages, state = { vm.state.value }, allowed = { x, w ->
             // The map and the sign-in page are moved by the finger: there only from a side edge.
             val sc = vm.state.value.screen
-            ((sc !is Screen.Portal && sc != Screen.Map) || x < edgeW || x > w - edgeW) && io.github.sirruf.ember.app.peekBack(vm.state.value) != null &&
+            io.github.sirruf.ember.app.swipesBack(vm.state.value) && ((sc !is Screen.Portal && sc != Screen.Map) || x < edgeW || x > w - edgeW) && io.github.sirruf.ember.app.peekBack(vm.state.value) != null &&
                 io.github.sirruf.ember.ui.Keys.session.value == null && vm.ringing.value == null && (activity as? MainActivity)?.nightShown != true
         }, dispatch = { vm.dispatch(it) }).pointerInput(Unit) {
             // A sideways swipe that will go back must not also be a tap: a row under the finger would open on release
@@ -426,7 +433,7 @@ private fun Root(vm: MainViewModel) {
                 val onPortal = vm.state.value.screen is Screen.Portal || vm.state.value.screen == Screen.Map
                 val fromTop = if (onPortal) down.position.y < 40.dp.toPx() else down.position.y < size.height / 3f
                 // Either edge: from the left → , from the right ← .
-                val fromEdge = !onPortal || down.position.x < 28.dp.toPx() || down.position.x > size.width - 28.dp.toPx()
+                val fromEdge = io.github.sirruf.ember.app.swipesBack(vm.state.value) && (!onPortal || down.position.x < 28.dp.toPx() || down.position.x > size.width - 28.dp.toPx())
                 // Under the open player sheet the screen takes no vertical swipes.
                 val onSheet = vm.state.value.player != SheetAt.Closed || vm.state.value.voice && down.position.y > size.height / 3f
                 var last = down.position
@@ -555,6 +562,12 @@ private fun Root(vm: MainViewModel) {
                     io.github.sirruf.ember.ui.MapScreen(state.mapPins, state.mapRoute, marks, places, state.pageNudge, state.pagePress, state.flash.takeIf { !state.shade },
                         io.github.sirruf.ember.ui.I18n.lang.code,
                         lastFix = { vm.location(0) }, freshFix = { vm.location(30_000) }) { send(UiEvent.Note(it)) }
+                }
+                is Screen.Game -> {
+                    val note = state.flash.takeIf { !state.shade }
+                    val hold = io.github.sirruf.ember.app.gameCovered(state) || note != null || ringingNow != null
+                    if (s.kind == io.github.sirruf.ember.app.GameKind.Snake) io.github.sirruf.ember.ui.SnakeScreen(state.pagePress, state.pageNudge, hold, note)
+                    else io.github.sirruf.ember.ui.TilesScreen(state.pagePress, state.pageNudge, note)
                 }
                 Screen.Focus -> {
                     val f by io.github.sirruf.ember.focus.Focus.state.collectAsState()

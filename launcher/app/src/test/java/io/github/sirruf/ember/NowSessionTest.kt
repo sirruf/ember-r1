@@ -44,4 +44,11 @@ class NowSessionTest {
         assertEquals("p", NowSession.neighbour(r.copy(favorites = listOf(a)), 1)!!.id)
         assertNull(NowSession.neighbour(RadioState(station = a, favorites = listOf(a)), 1))
     }
+
+    @Test fun theServiceRunsWhilePlayingReconnectsIncluded() {
+        assertTrue(NowSession.keepsService(shown(RadioState(station = a, playing = true))))
+        assertTrue(NowSession.keepsService(shown(RadioState(station = a, playing = true, buffering = true, reconnecting = true))))
+        assertFalse(NowSession.keepsService(shown(RadioState(station = a))))
+        assertFalse(NowSession.keepsService(null))
+    }
 }

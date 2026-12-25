@@ -47,6 +47,9 @@ object NowSession {
         else -> Shown(n.title, n.sub ?: "", t("player.podcasts"), p.durMs, false, n.playing, n.playing && p.buffering, p.posMs, canSkip = true)
     }
 
+    /** The playback service runs while something plays, a radio getting its stream back included; paused or gone — not. */
+    fun keepsService(n: Shown?): Boolean = n?.playing == true
+
     /** The station [step] away among mine, round and round; the popular ones when I have no other. Null — nowhere to go. */
     fun neighbour(r: RadioState, step: Int): Station? {
         val cur = r.station?.id
@@ -66,8 +69,13 @@ object NowSession {
         c.applicationContext.registerReceiver(object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) = Playback.set(false)
         }, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        val app = c.applicationContext
         MainScope().launch {
-            combine(RadioPlayer.state, PodcastPlayer.state) { r, p -> shown(Playback.now(r, p), r, p) }.distinctUntilChanged().collect { publish(s, it) }
+            combine(RadioPlayer.state, PodcastPlayer.state) { r, p -> shown(Playback.now(r, p), r, p) }.distinctUntilChanged().collect {
+                publish(s, it)
+                // Playing with the screen dark needs a foreground service, else Android cuts the network (PlayService).
+                PlayService.want(app, keepsService(it), it?.title ?: "")
+            }
         }
     }
 
