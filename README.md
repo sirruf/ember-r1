@@ -92,13 +92,14 @@ More screens: [docs/screenshots](docs/screenshots/README.md).
 | Understand how the pieces fit | [docs/architecture.md](docs/architecture.md) |
 | Build the launcher | [docs/building-the-launcher.md](docs/building-the-launcher.md) |
 | Install EMBER on your R1 | [docs/installing.md](docs/installing.md) |
+| Watch the install, step by step | [the video guide on YouTube](https://youtu.be/lsW9QTEOUww) (4 min) |
 | Build the system image yourself | [docs/installing.md](docs/installing.md#building-the-image-yourself), [docs/building-the-image.md](docs/building-the-image.md) (0.1) |
 | Run your own server | [docs/server.md](docs/server.md) |
 | Know what is protected and how | [docs/security-model.md](docs/security-model.md) |
 
 **Installing.** Read the warning at the top first, then [docs/installing.md](docs/installing.md). With an unlocked
 R1, one script downloads the system image from [Releases](https://github.com/sirruf/ember-r1/releases), checks it
-and flashes it. It asks before every write:
+and flashes it. It asks before every write. The [video guide](https://youtu.be/lsW9QTEOUww) shows every step:
 
 ```sh
 image/install.sh doctor    # check the tools, nothing is written
