@@ -11,6 +11,9 @@ You don't need a dump of your device.
 
 EMBER is not LineageOS and is not supported by the LineageOS project. Please don't ask them about it.
 
+To see it done first, watch the [video guide](https://youtu.be/lsW9QTEOUww) (4 min): it follows the steps on
+this page, from unlocking to the first boot.
+
 ## What you need
 
 - A Rabbit R1 with **developer mode and an unlocked bootloader** (step 1 below).
